@@ -20,12 +20,12 @@ export default function IndexPage() {
             SPAs.
           </h3>
 
-          <p className="text-center lg:text-left`">
+          <p className="text-center lg:text-left">
             Not another &quot;<i>React framework</i>&quot; or a &quot;<i>Next.js killer</i>
             &quot;. We have many of those already.
           </p>
 
-          <p className="text-center lg:text-left`">
+          <p className="text-center lg:text-left">
             <strong>Firedeck</strong> compiles your project modules into a fully managed{" "}
             <a
               href="https://turborepo.dev"
