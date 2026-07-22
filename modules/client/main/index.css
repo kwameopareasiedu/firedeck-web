@@ -10,8 +10,26 @@
   html {
     @apply text-white;
   }
+
+  button {
+    @apply hover:cursor-pointer;
+  }
 }
 
 @utility container {
-  @apply mx-auto;
+  @apply mx-auto p-6;
+}
+
+#guide-outlet {
+  h1{
+    @apply text-3xl font-bold leading-16;
+  }
+
+  h2 {
+    @apply text-2xl font-semibold leading-10;
+  }
+
+  a:not(.header-anchor) {
+    @apply text-blue-300 underline;
+  }
 }

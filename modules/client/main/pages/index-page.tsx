@@ -7,7 +7,7 @@ import { MainRoute } from "@/sdk/client/routes.ts";
 export default function IndexPage() {
   return (
     <div className="py-8">
-      <div className="container grid grid-cols-1 gap-12 md:grid-cols-5 px-8">
+      <div className="container grid grid-cols-1 gap-12 md:grid-cols-5">
         <div className="flex flex-col gap-4 col-span-1 md:col-span-2">
           <p className="text-center font-bold tracking-wider text-slate-400 md:text-left">
             Firedeck

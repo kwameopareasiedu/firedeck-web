@@ -1,9 +1,99 @@
 import React from "react";
+import { HeaderAnchor } from "@/client/main/pages/guide/guide-header-anchor.tsx";
+import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
+import { MainRoute } from "@/sdk/client/routes.ts";
 
 export default function GuidePage() {
   return (
-    <div className="">
-      <p>Guides</p>
+    <div className="container space-y-4">
+      <HeaderAnchor as="h1" href="#getting-started">
+        Getting Started
+      </HeaderAnchor>
+
+      <HeaderAnchor as="h2" href="#overview">
+        Overview
+      </HeaderAnchor>
+
+      <p>
+        Firedeck is an opinionated, batteries-included application <strong>compiler</strong> for
+        Firebase-backed React SPAs. It allows you write your application logic in modules and at
+        compile-time, compiles your modules into a{" "}
+        <a href="https://turborepo.dev" target="_blank" rel="noreferrer noopener">
+          Turbo
+        </a>{" "}
+        monorepo runtime, which you can run, build and deploy to{" "}
+        <a href="https://firebase.google.com" target="_blank" rel="noreferrer noopener">
+          Firebase
+        </a>
+        .
+      </p>
+
+      <p>
+        As mentioned earlier, Firedeck is an <strong>application compiler</strong> and not another
+        &quot;<i>React framework</i>&quot; or a &quot;<i>Next.js killer</i>&quot;. It combines
+        existing tools and technologies you probably already know and love in a cohesive,
+        predicatable way to for a fullstack platform for your application logic.
+      </p>
+
+      <HeaderAnchor as="h2" href="#tools">
+        Tools &amp; Technologies
+      </HeaderAnchor>
+
+      <p>Below are the list of tools that Firedeck combines together during compilation:</p>
+
+      <ul className="list-disc pl-4">
+        <li>
+          <a href="https://turborepo.dev" target="_blank" rel="noreferrer noopener">
+            Turbo
+          </a>{" "}
+          for runtime monorepo orchestration
+        </li>
+
+        <li>
+          <a href="https://vite.dev" target="_blank" rel="noreferrer noopener">
+            Vite
+          </a>{" "}
+          +{" "}
+          <a href="https://react.dev" target="_blank" rel="noreferrer noopener">
+            React
+          </a>{" "}
+          for frontend application tooling
+        </li>
+
+        <li>
+          <a href="https://reactrouter.com" target="_blank" rel="noreferrer noopener">
+            React Router
+          </a>{" "}
+          for the auto-generated frontend router
+        </li>
+
+        <li>
+          <a href="https://firebase.google.com" target="_blank" rel="noreferrer noopener">
+            Firebase Cloud Functions
+          </a>{" "}
+          for backend API and trigger functions
+        </li>
+      </ul>
+
+      <HeaderAnchor as="h2" href="#audience">
+        Who Is Firedeck For?
+      </HeaderAnchor>
+
+      <p>
+        Firedeck is opinionated and isn&apos;t meant for every React developer. Firedeck is ideal
+        for projects that use:
+      </p>
+
+      <ul className="list-disc pl-4">
+        <li>React, Vite, React Router</li>
+        <li>Firebase Cloud Functions, Firebase Hosting</li>
+        <li>Directory based routing (Similar to Next.js)</li>
+        <li>No SSR complexity</li>
+      </ul>
+
+      <p>If your project adopts all of these tools and technologies, welcome aboard 🤝.</p>
+
+      <GuideNavigator next={{ label: "Installation", path: MainRoute.INSTALLATION_PAGE }} />
     </div>
   );
 }

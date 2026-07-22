@@ -1,0 +1,103 @@
+import React, { useState } from "react";
+import { NavLink, Outlet } from "react-router";
+import { cn } from "polymorphui/utils";
+import { MainRoute } from "@/sdk/client/routes.ts";
+
+interface NavItem {
+  path: string;
+  label: string;
+}
+
+interface NavSection {
+  label: string;
+  items: NavItem[];
+}
+
+const navSections: NavSection[] = [
+  {
+    label: "Introduction",
+    items: [
+      { label: "Getting Started", path: MainRoute.GUIDE_PAGE },
+      { label: "Installation", path: MainRoute.INSTALLATION_PAGE },
+    ],
+  },
+];
+
+export default function GuideLayout() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleToggleMenu = (open?: boolean) => {
+    setMenuOpen(open === undefined ? !menuOpen : open);
+  };
+
+  return (
+    <div className="relative h-full flex flex-col overflow-hidden">
+      <div className="md:hidden border-b border-slate-800">
+        <div className="container">
+          <button className="flex items-center gap-2" onClick={() => handleToggleMenu()}>
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
+        <div className="hidden md:block w-full max-w-56 overflow-auto border-r border-r-slate-800">
+          <NavMenu onNavLinkClick={() => handleToggleMenu(false)} />
+        </div>
+
+        <div id="guide-outlet" className="flex-1 overflow-auto">
+          <Outlet />
+        </div>
+      </div>
+
+      <div
+        className={cn(
+          "md:hidden absolute left-0 top-0 size-full z-10 bg-transparent pointer-events-none transition-colors",
+          "data-[open=true]:pointer-events-auto data-[open=true]:bg-black/50 data-[open=true]:backdrop-blur-xs",
+        )}
+        onClick={() => handleToggleMenu()}
+        data-open={menuOpen}
+      />
+
+      <div
+        className={cn(
+          "md:hidden absolute left-0 top-0 size-full max-w-3/4 bg-slate-900 z-10 -translate-x-full transition-transform overflow-auto",
+          "data-[open=true]:translate-x-0",
+        )}
+        data-open={menuOpen}>
+        <NavMenu onNavLinkClick={() => handleToggleMenu(false)} />
+      </div>
+    </div>
+  );
+}
+
+interface NavMenuProps {
+  onNavLinkClick: () => void;
+}
+
+function NavMenu({ onNavLinkClick }: NavMenuProps) {
+  return (
+    <div className="container flex flex-col gap-4">
+      {navSections.map((navSection, sectionIdx) => (
+        <div key={navSection.label + sectionIdx} className="">
+          <h4 className="text-lg font-semibold">{navSection.label}</h4>
+
+          <div className="space-y-0.5 mt-2">
+            {navSection.items.map((navItem, navIdx) => (
+              <NavLink
+                key={navItem.path + navIdx}
+                to={navItem.path}
+                className={({ isActive }) =>
+                  cn("block", isActive ? "text-white" : "text-slate-400")
+                }
+                onClick={onNavLinkClick}
+                end>
+                {navItem.label}
+              </NavLink>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

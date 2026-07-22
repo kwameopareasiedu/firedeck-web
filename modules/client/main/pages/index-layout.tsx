@@ -1,5 +1,5 @@
 import React, { ReactNode, useState } from "react";
-import { Link, Outlet } from "react-router";
+import { Link, NavLink, Outlet } from "react-router";
 import FiredeckAsciiImg from "@/client/main/assets/firedeck-ascii.png";
 import FiredeckIconImg from "@/client/main/assets/firedeck-icon.svg";
 import { CiMenuFries } from "react-icons/ci";
@@ -29,32 +29,38 @@ export default function IndexLayout() {
 
   return (
     <div className="relative h-screen flex flex-col overflow-hidden bg-black">
-      <div className="px-8 py-4 border-b border-b-slate-800">
+      <div className="border-b border-b-slate-800">
         <div className="container flex items-center gap-4">
           <Link to={MainRoute.INDEX_PAGE}>
-            <span className="block w-8 sm:w-32">
+            <span className="block w-8 md:w-32">
               <img
                 src={FiredeckIconImg}
-                className="size-full sm:hidden object-contain"
+                className="size-full md:hidden object-contain"
                 alt="Firedeck Icon"
               />
               <img
                 src={FiredeckAsciiImg}
-                className="max-sm:hidden size-full object-contain"
+                className="max-md:hidden size-full object-contain"
                 alt="Firedeck ASCII"
               />
             </span>
           </Link>
 
-          <div className="hidden sm:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-4">
             {navItems.map(({ path, icon, label }, idx) => (
-              <Link
+              <NavLink
                 key={path + idx}
                 to={path}
-                className="flex items-center gap-2 w-full transition-all text-slate-400 hover:bg-white/5 hover:text-white">
+                className={({ isActive }) =>
+                  cn(
+                    "flex items-center gap-2 w-full transition-all text-slate-400 hover:bg-white/5 hover:text-white",
+                    isActive && "text-white font-semibold",
+                  )
+                }
+                onClick={() => handleToggleMenu(false)}>
                 {icon}
                 <p>{label}</p>
-              </Link>
+              </NavLink>
             ))}
           </div>
 
@@ -62,20 +68,20 @@ export default function IndexLayout() {
 
           <button
             type="button"
-            className="sm:hidden aspect-square p-2 rounded border border-slate-500 hover:cursor-pointer"
+            className="md:hidden aspect-square p-2 rounded border border-slate-500"
             onClick={() => handleToggleMenu()}>
             <CiMenuFries className="text-white" />
           </button>
         </div>
       </div>
 
-      <div className="flex-1 overflow-auto">
+      <div className="flex-1 overflow-hidden">
         <Outlet />
       </div>
 
       <div
         className={cn(
-          "sm:hidden fixed left-0 top-0 w-screen h-screen z-10 bg-transparent pointer-events-none transition-colors",
+          "md:hidden fixed left-0 top-0 w-screen h-screen z-10 bg-transparent pointer-events-none transition-colors",
           "data-[open=true]:pointer-events-auto data-[open=true]:bg-black/50 data-[open=true]:backdrop-blur-xs",
         )}
         onClick={() => handleToggleMenu()}
@@ -84,11 +90,11 @@ export default function IndexLayout() {
 
       <div
         className={cn(
-          "sm:hidden fixed left-0 top-0 w-screen max-h-1/2 -translate-y-full z-10 bg-slate-900 rounded-bl-xl rounded-br-xl transition-transform",
+          "md:hidden fixed left-0 top-0 w-screen max-h-1/2 -translate-y-full z-10 bg-slate-900 rounded-bl-xl rounded-br-xl transition-transform",
           "data-[open=true]:translate-y-0",
         )}
         data-open={menuOpen}>
-        <div className="container p-6 flex flex-col gap-4">
+        <div className="container flex flex-col gap-4">
           <div className="w-32">
             <img src={FiredeckAsciiImg} className="size-full object-contain" alt="Firedeck ASCII" />
           </div>
@@ -98,7 +104,8 @@ export default function IndexLayout() {
               <Link
                 key={path + idx}
                 to={path}
-                className="flex items-center gap-2 w-full py-3.5 border-b border-b-slate-600 transition-all hover:bg-white/5 hover:pl-2">
+                className="flex items-center gap-2 w-full py-3.5 border-b border-b-slate-600 transition-all hover:bg-white/5 hover:pl-2"
+                onClick={() => handleToggleMenu(false)}>
                 {icon}
                 <p>{label}</p>
               </Link>
