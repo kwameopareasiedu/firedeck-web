@@ -29,14 +29,18 @@ export default function IndexLayout() {
 
   return (
     <div className="relative h-screen flex flex-col overflow-hidden bg-black">
-      <div className="p-4 border-b border-b-slate-800">
+      <div className="px-8 py-4 border-b border-b-slate-800">
         <div className="container flex items-center gap-4">
           <Link to={MainRoute.INDEX_PAGE}>
             <span className="block w-8 sm:w-32">
-              <img src={FiredeckIconImg} className="size-full sm:hidden" alt="Firedeck Icon" />
+              <img
+                src={FiredeckIconImg}
+                className="size-full sm:hidden object-contain"
+                alt="Firedeck Icon"
+              />
               <img
                 src={FiredeckAsciiImg}
-                className="max-sm:hidden size-full"
+                className="max-sm:hidden size-full object-contain"
                 alt="Firedeck ASCII"
               />
             </span>
@@ -86,7 +90,7 @@ export default function IndexLayout() {
         data-open={menuOpen}>
         <div className="container p-6 flex flex-col gap-4">
           <div className="w-32">
-            <img src={FiredeckAsciiImg} className="size-full" alt="Firedeck ASCII" />
+            <img src={FiredeckAsciiImg} className="size-full object-contain" alt="Firedeck ASCII" />
           </div>
 
           <div className="">

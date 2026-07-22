@@ -1,7 +1,9 @@
 @source "./pages/**/*.tsx";
+@source "./config/polymorph.ts";
 
 @theme {
   --font-sans: "Outfit", sans-serif;
+  --color-primary: #ffffff;
 }
 
 @layer base {
