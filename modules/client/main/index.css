@@ -1,5 +1,6 @@
 @source "./pages/**/*.tsx";
 @source "./config/polymorph.ts";
+@source "../../shared/components/**/*.tsx";
 
 @theme {
   --font-sans: "Outfit", sans-serif;
