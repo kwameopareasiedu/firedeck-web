@@ -8,6 +8,7 @@ import { FaGithub } from "react-icons/fa6";
 import { TbArrowGuide } from "react-icons/tb";
 import { LuSettings } from "react-icons/lu";
 import { MainRoute } from "@/sdk/client/routes.ts";
+import { Tooltip } from "polymorphui/tooltip";
 
 interface NavItem {
   path: string;
@@ -72,6 +73,16 @@ export default function IndexLayout() {
             onClick={() => handleToggleMenu()}>
             <CiMenuFries className="text-white" />
           </button>
+
+          <Tooltip description="Github Repository">
+            <a
+              href="https://github.com/kwameopareasiedu/firedeck"
+              className="hidden md:block aspect-square border border-white p-1.5 rounded-md"
+              target="_blank"
+              rel="noreferrer noopener">
+              <FaGithub />
+            </a>
+          </Tooltip>
         </div>
       </div>
 
