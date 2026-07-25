@@ -1,99 +1,126 @@
-import React from "react";
+import React, { useState } from "react";
 import { HeaderAnchor } from "@/client/main/pages/guide/guide-header-anchor.tsx";
 import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
 import { MainRoute } from "@/client-sdk/main";
+import { CodeVariantTabs } from "@/shared/components/code-variant-tabs.tsx";
+import FiredeckPreviewImg from "@/client/main/assets/firedeck-preview.png";
+import FiredeckCliHelpImg from "@/client/main/assets/firedeck-cli-help.png";
 
 export default function GuidePage() {
+  const [activeCodeVariantId, setActiveCodeVariantId] = useState("npm");
+
   return (
     <div className="container space-y-4">
       <HeaderAnchor as="h1" href="#getting-started">
         Getting Started
       </HeaderAnchor>
 
-      <HeaderAnchor as="h2" href="#overview">
-        Overview
+      <HeaderAnchor as="h2" href="#installation">
+        Installation
       </HeaderAnchor>
 
       <p>
-        Firedeck is an opinionated, batteries-included application <strong>compiler</strong> for
-        Firebase-backed React SPAs. It allows you write your application logic in modules and at
-        compile-time, compiles your modules into a{" "}
+        Firedeck is a CLI application meant to be installed globally via your preferred package
+        manager.
+      </p>
+
+      <CodeVariantTabs
+        activeId={activeCodeVariantId}
+        variants={[
+          { id: "npm", label: "NPM", code: "npm i -g firedeck-cli" },
+          { id: "yarn", label: "Yarn", code: "yarn add --global firedeck-cli" },
+        ]}
+        onChangeTab={setActiveCodeVariantId}
+      />
+
+      <div className="w-full md:max-w-1/2">
+        <img
+          src={FiredeckCliHelpImg}
+          className="size-full object-contain"
+          alt="Firedeck CLI Help"
+        />
+      </div>
+
+      <HeaderAnchor as="h2" href="#create-project">
+        Create Project
+      </HeaderAnchor>
+
+      <p>Create a new project using the command below:</p>
+
+      <CodeVariantTabs
+        activeId=""
+        variants={[{ id: "", label: "Terminal", code: "firedeck init <dir>" }]}
+        onChangeTab={() => {}}
+      />
+
+      <p>
+        This launches a wizard where you enter your project name, description, version, author and
+        select your package manager, then you then install the dependencies.
+      </p>
+
+      <HeaderAnchor as="h2" href="#run-dev-server">
+        Run Dev Server
+      </HeaderAnchor>
+
+      <p>Start the Firedeck dev server using the command:</p>
+
+      <CodeVariantTabs
+        activeId=""
+        variants={[{ id: "", label: "Terminal", code: "firedeck run" }]}
+        onChangeTab={() => {}}
+      />
+
+      <p>
+        This launches a file watcher service and dev process which runs the{" "}
         <a href="https://turborepo.dev" target="_blank" rel="noreferrer noopener">
           Turbo
         </a>{" "}
-        monorepo runtime, which you can run, build and deploy to{" "}
-        <a href="https://firebase.google.com" target="_blank" rel="noreferrer noopener">
-          Firebase
-        </a>
-        .
+        runtime which starts the Vite frontend applications and Firebase emulator.
       </p>
 
       <p>
-        As mentioned earlier, Firedeck is an <strong>application compiler</strong> and not another
-        &quot;<i>React framework</i>&quot; or a &quot;<i>Next.js killer</i>&quot;. It combines
-        existing tools and technologies you probably already know and love in a cohesive,
-        predicatable way to for a fullstack platform for your application logic.
+        That&apos;s it! Your Firedeck project is live with a{" "}
+        <code className="inline-code">main</code> frontend application available on port 5176.
       </p>
 
-      <HeaderAnchor as="h2" href="#tools">
-        Tools &amp; Technologies
+      <div className="w-full md:max-w-3/4 border border-slate-600 rounded-lg overflow-hidden">
+        <img src={FiredeckPreviewImg} className="size-full object-contain" alt="Firedeck Preview" />
+      </div>
+
+      <HeaderAnchor as="h2" href="#build-project">
+        Build Project
       </HeaderAnchor>
 
-      <p>Below are the list of tools that Firedeck combines together during compilation:</p>
+      <p>Build your Firedeck project using the command:</p>
 
-      <ul className="list-disc pl-4">
-        <li>
-          <a href="https://turborepo.dev" target="_blank" rel="noreferrer noopener">
-            Turbo
-          </a>{" "}
-          for runtime monorepo orchestration
-        </li>
-
-        <li>
-          <a href="https://vite.dev" target="_blank" rel="noreferrer noopener">
-            Vite
-          </a>{" "}
-          +{" "}
-          <a href="https://react.dev" target="_blank" rel="noreferrer noopener">
-            React
-          </a>{" "}
-          for frontend application tooling
-        </li>
-
-        <li>
-          <a href="https://reactrouter.com" target="_blank" rel="noreferrer noopener">
-            React Router
-          </a>{" "}
-          for the auto-generated frontend router
-        </li>
-
-        <li>
-          <a href="https://firebase.google.com" target="_blank" rel="noreferrer noopener">
-            Firebase Cloud Functions
-          </a>{" "}
-          for backend API and trigger functions
-        </li>
-      </ul>
-
-      <HeaderAnchor as="h2" href="#audience">
-        Who Is Firedeck For?
-      </HeaderAnchor>
+      <CodeVariantTabs
+        activeId=""
+        variants={[{ id: "", label: "Terminal", code: "firedeck build" }]}
+        onChangeTab={() => {}}
+      />
 
       <p>
-        Firedeck is opinionated and isn&apos;t meant for every React developer. Firedeck is ideal
-        for projects that use:
+        This builds all the client modules via Vite and the Firebase cloud functions via Rollup.
       </p>
 
-      <ul className="list-disc pl-4">
-        <li>React, Vite, React Router</li>
-        <li>Firebase Cloud Functions, Firebase Hosting</li>
-        <li>Directory based routing (Similar to Next.js)</li>
-        <li>No SSR complexity</li>
-      </ul>
+      <HeaderAnchor as="h2" href="#build-project">
+        Deploy Project To Firebase
+      </HeaderAnchor>
 
-      <p>If your project adopts all of these tools and technologies, welcome aboard 🤝.</p>
+      <p>Deploy your Firedeck project to Firebase using the command:</p>
 
-      <GuideNavigator next={{ label: "Installation", path: MainRoute.INSTALLATION_PAGE }} />
+      <CodeVariantTabs
+        activeId=""
+        variants={[{ id: "", label: "Terminal", code: "firedeck deploy --alias <project-alias>" }]}
+        onChangeTab={() => {}}
+      />
+
+      <p>
+        This deploys the built Vite applications to Firebase hosting and the built backend functions
+        to Firebase cloud functions.
+      </p>
+
+      <GuideNavigator next={{ label: "Philosophy", path: MainRoute.PHILOSOPHY_PAGE }} />
     </div>
   );
 }
