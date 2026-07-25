@@ -1,7 +1,7 @@
 import React from "react";
 import { HeaderAnchor } from "@/client/main/pages/guide/guide-header-anchor.tsx";
 import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
-import { MainRoute } from "@/sdk/client/routes.ts";
+import { MainRoute } from "@/client-sdk/main";
 
 export default function GuidePage() {
   return (

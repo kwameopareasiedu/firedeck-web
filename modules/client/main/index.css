@@ -18,11 +18,11 @@
 }
 
 @utility container {
-  @apply mx-auto p-6;
+  @apply w-full sm:max-w-[540px] md:max-w-[720px] lg:max-w-[960px] xl:max-w-[1140px] mx-auto p-6;
 }
 
 #guide-outlet {
-  h1{
+  h1 {
     @apply text-3xl font-bold leading-16;
   }
 

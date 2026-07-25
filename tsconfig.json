@@ -14,7 +14,7 @@
     "paths": {
       "@/*": ["./modules/*", "./firedeck/*"]
     },
-    "types": ["vite/client", "./firedeck/env"]
+    "types": ["vite/client", "./firedeck/env-client", "./firedeck/env-backend"]
   },
   "include": ["./modules", "./firedeck"]
 }

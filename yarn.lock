@@ -2435,10 +2435,10 @@ firebase@^12.16.0:
     "@firebase/storage-compat" "0.4.3"
     "@firebase/util" "1.15.1"
 
-firedeck@^0.1.10:
-  version "0.1.10"
-  resolved "https://registry.yarnpkg.com/firedeck/-/firedeck-0.1.10.tgz#eca4ea3c8111c8d709a943c636d043bebb7a4ea1"
-  integrity sha512-cOe6ixGx/vEfMmPfYx79n0Zznt1DUJV7L5kK5uRPlpK8uo7cuCvQn9RqfJSwRnmnA2FQWMQs0jEq6bb2AcCUaA==
+firedeck@^0.1.11:
+  version "0.1.11"
+  resolved "https://registry.yarnpkg.com/firedeck/-/firedeck-0.1.11.tgz#f99eb218ac7c992c20ef0d0ed7b704cad7d02075"
+  integrity sha512-trV5CgYXGeql5Rcjfph+lvYwOG3n6mB+9+khe59GZw/Owg+MuFvGFbwGnPZN9+VqwZ7O8WA6byrEKJpkQ94WVA==
 
 flat-cache@^4.0.0:
   version "4.0.1"

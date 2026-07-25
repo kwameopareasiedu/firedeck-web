@@ -3,6 +3,7 @@ import { HeaderAnchor } from "@/client/main/pages/guide/guide-header-anchor.tsx"
 import { CodeVariantTabs } from "@/shared/components/code-variant-tabs.tsx";
 import FiredeckCliHelp from "@/client/main/assets/firedeck-cli-help.png";
 import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
+import { MainRoute } from "@/client-sdk/main.ts";
 
 export default function InstallationPage() {
   const [activeCodeVariantId, setActiveCodeVariantId] = useState("npm");
@@ -38,6 +39,10 @@ export default function InstallationPage() {
       </div>
 
       <GuideNavigator
+        prev={{
+          label: "Getting Started",
+          path: MainRoute.GUIDE_PAGE,
+        }}
         next={{
           label: "Features",
           path: "",

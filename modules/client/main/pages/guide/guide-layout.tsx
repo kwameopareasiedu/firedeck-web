@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { NavLink, Outlet } from "react-router";
 import { cn } from "polymorphui/utils";
-import { MainRoute } from "@/sdk/client/routes.ts";
+import { MainRoute } from "@/client-sdk/main.ts";
 
 interface NavItem {
   path: string;
@@ -19,6 +19,13 @@ const navSections: NavSection[] = [
     items: [
       { label: "Getting Started", path: MainRoute.GUIDE_PAGE },
       { label: "Installation", path: MainRoute.INSTALLATION_PAGE },
+    ],
+  },
+  {
+    label: "Guide",
+    items: [
+      { label: "Features", path: "" },
+      { label: "CLI", path: "" },
     ],
   },
 ];

@@ -7,8 +7,8 @@ import { cn } from "polymorphui/utils";
 import { FaGithub } from "react-icons/fa6";
 import { TbArrowGuide } from "react-icons/tb";
 import { LuSettings } from "react-icons/lu";
-import { MainRoute } from "@/sdk/client/routes.ts";
 import { Tooltip } from "polymorphui/tooltip";
+import { MainRoute } from "@/client-sdk/main.ts";
 
 interface NavItem {
   path: string;

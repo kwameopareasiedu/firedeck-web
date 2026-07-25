@@ -1,5 +1,5 @@
 import React from "react";
-import { MainRoute } from "@/sdk/client/routes";
+import { MainRoute } from "@/client-sdk/main";
 import { Link } from "react-router";
 
 export default function NotFoundPage() {
