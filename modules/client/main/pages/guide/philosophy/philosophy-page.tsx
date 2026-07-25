@@ -5,8 +5,8 @@ import { MainRoute } from "@/client-sdk/main.ts";
 
 export default function PhilosophyPage() {
   return (
-    <div className="container space-y-4">
-      <HeaderAnchor as="h1" href="#getting-started">
+    <div className="space-y-4">
+      <HeaderAnchor as="h1" href="#philosophy">
         Philosophy
       </HeaderAnchor>
 

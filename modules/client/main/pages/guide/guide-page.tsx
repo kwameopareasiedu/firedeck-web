@@ -10,7 +10,7 @@ export default function GuidePage() {
   const [activeCodeVariantId, setActiveCodeVariantId] = useState("npm");
 
   return (
-    <div className="container space-y-4">
+    <div className="space-y-4">
       <HeaderAnchor as="h1" href="#getting-started">
         Getting Started
       </HeaderAnchor>
@@ -103,7 +103,7 @@ export default function GuidePage() {
         This builds all the client modules via Vite and the Firebase cloud functions via Rollup.
       </p>
 
-      <HeaderAnchor as="h2" href="#build-project">
+      <HeaderAnchor as="h2" href="#deploy-project-to-firebase">
         Deploy Project To Firebase
       </HeaderAnchor>
 

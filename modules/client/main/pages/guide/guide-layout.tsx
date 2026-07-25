@@ -25,7 +25,7 @@ const navSections: NavSection[] = [
     label: "Guide",
     items: [
       { label: "Features", path: "" },
-      { label: "CLI", path: "" },
+      { label: "CLI Reference", path: "" },
     ],
   },
 ];
@@ -52,7 +52,7 @@ export default function GuideLayout() {
           <NavMenu onNavLinkClick={() => handleToggleMenu(false)} />
         </div>
 
-        <div id="guide-outlet" className="flex-1 overflow-auto">
+        <div id="guide-outlet" className="flex-1 container max-md:p-0 overflow-auto">
           <Outlet />
         </div>
       </div>
@@ -84,7 +84,7 @@ interface NavMenuProps {
 
 function NavMenu({ onNavLinkClick }: NavMenuProps) {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col container md:p-0 gap-4">
       {navSections.map((navSection, sectionIdx) => (
         <div key={navSection.label + sectionIdx} className="">
           <h4 className="text-lg font-semibold">{navSection.label}</h4>
