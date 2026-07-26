@@ -1,5 +1,6 @@
 @source "./pages/**/*.tsx";
 @source "./config/polymorph.ts";
+@source "../../../node_modules/polymorphui/dist/**/*.js";
 @source "../../shared/components/**/*.tsx";
 
 @theme {

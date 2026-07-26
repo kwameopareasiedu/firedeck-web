@@ -31,32 +31,42 @@ export default defineConfig({
         firestore: {
           indexes: [],
           rules: `
-                  rules_version = '2';
-                  
-                  service cloud.firestore {
-                    match /databases/{database}/documents {
-                      match /{document=**} {
-                        allow read, write: if false;
-                      }
-                    }
-                  }`,
+          rules_version = '2';
+          
+          service cloud.firestore {
+            match /databases/{database}/documents {
+              match /{document=**} {
+                allow read, write: if false;
+              }
+            }
+          }`,
         },
         storage: {
           rules: `
-                  rules_version = '2';
-                  
-                  service firebase.storage {
-                    match /b/{bucket}/o {
-                      match /** {
-                        allow read, write: if false;
-                      }
-                    }
-                  }`,
+          rules_version = '2';
+          
+          service firebase.storage {
+            match /b/{bucket}/o {
+              match /** {
+                allow read, write: if false;
+              }
+            }
+          }`,
         },
       },
       default: {
         projectId: "firedeck-web",
-        apps: {},
+        apps: {
+          main: {
+            apiKey: "AIzaSyDZRCkwvyiriygBZgn78CIn_KAar9_4ibw",
+            authDomain: "firedeck-web.firebaseapp.com",
+            projectId: "firedeck-web",
+            storageBucket: "firedeck-web.firebasestorage.app",
+            messagingSenderId: "404430193561",
+            appId: "1:404430193561:web:189d3a0a788d1fed418908",
+            measurementId: "G-4BJFNF44RR",
+          },
+        },
         hosting: {
           main: {
             siteId: "firedeck-docs-web",
@@ -65,27 +75,27 @@ export default defineConfig({
         firestore: {
           indexes: [],
           rules: `
-                  rules_version = '2';
-                  
-                  service cloud.firestore {
-                    match /databases/{database}/documents {
-                      match /{document=**} {
-                        allow read, write: if false;
-                      }
-                    }
-                  }`,
+          rules_version = '2';
+          
+          service cloud.firestore {
+            match /databases/{database}/documents {
+              match /{document=**} {
+                allow read, write: if false;
+              }
+            }
+          }`,
         },
         storage: {
           rules: `
-                  rules_version = '2';
-                  
-                  service firebase.storage {
-                    match /b/{bucket}/o {
-                      match /** {
-                        allow read, write: if false;
-                      }
-                    }
-                  }`,
+          rules_version = '2';
+          
+          service firebase.storage {
+            match /b/{bucket}/o {
+              match /** {
+                allow read, write: if false;
+              }
+            }
+          }`,
         },
       },
     },
