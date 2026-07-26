@@ -2,6 +2,20 @@ import React from "react";
 import { HeaderAnchor } from "@/client/main/pages/guide/guide-header-anchor.tsx";
 import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
 import { MainRoute } from "@/client-sdk/main.ts";
+import { FileTreeItem } from "@/shared/components/file-tree-item.tsx";
+import { Table, TableRow } from "polymorphui/table";
+import { Link } from "react-router";
+
+const MODULE_TYPES = [
+  [
+    "Client",
+    "Frontend related code which compiles to a React+Vite application and deploys to Firebase hosting",
+  ],
+  [
+    "Backend",
+    "Backend related code which compiles to a Firebase functions application and deploys to Firebase functions",
+  ],
+] as const;
 
 export default function PhilosophyPage() {
   return (
@@ -93,9 +107,141 @@ export default function PhilosophyPage() {
 
       <p>If your project adopts all of these tools and technologies, welcome aboard 🤝.</p>
 
+      <HeaderAnchor as="h2" href="#project-structure">
+        Project Structure
+      </HeaderAnchor>
+
+      <p>Firedeck uses a very simple project structure:</p>
+
+      <FileTreeItem
+        label="<project-root>"
+        className="!p-4 block border border-slate-500 rounded-lg overflow-auto"
+        directory>
+        <FileTreeItem
+          label="firedeck"
+          description="Generated Firedeck workspace directory"
+          className="text-slate-400"
+          directory>
+          <FileTreeItem label="client-sdk" description="Generated client SDK directory" directory />
+          <FileTreeItem label="runtime" description="Generated Turbo runtime directory" directory />
+        </FileTreeItem>
+
+        <FileTreeItem label="modules" directory>
+          <FileTreeItem label="backend" description="Your backend modules directory" directory />
+          <FileTreeItem label="client" description="Your frontend modules directory" directory />
+          <FileTreeItem label="shared" description="Shared code across other modules" directory />
+        </FileTreeItem>
+
+        <FileTreeItem label=".gitignore" description="Ignore file list for Git" />
+        <FileTreeItem label=".prettierrc" description="Configuration file for Prettier formatter" />
+        <FileTreeItem label="eslint.config.js" description="Configuration file for ESlint linter" />
+        <FileTreeItem
+          label="firedeck.config.ts"
+          description="Configuration file for Firedeck compiler"
+        />
+        <FileTreeItem label="package.json" description="Configuration file for package managers" />
+        <FileTreeItem label="tsconfig.json" description="Configuration file for Typescript" />
+      </FileTreeItem>
+
+      <HeaderAnchor as="h2" href="#modules">
+        Modules
+      </HeaderAnchor>
+
+      <p>
+        Firedeck is based on the concept of <strong>modules</strong>, which are simply directories
+        representing different parts of your application structure.
+      </p>
+
+      <Table
+        columns={[
+          { id: "type", label: "Module Type", visible: true },
+          { id: "description", label: "Description", visible: true },
+        ]}>
+        {MODULE_TYPES.map(([label, description], idx) => (
+          <TableRow
+            key={idx}
+            cells={[
+              { id: "type", render: () => <code className="text-white inline-code">{label}</code> },
+              { id: "description", render: () => <p className="text-white">{description}</p> },
+            ]}
+          />
+        ))}
+      </Table>
+
+      <HeaderAnchor as="h2" href="#client-modules">
+        Client Modules
+      </HeaderAnchor>
+
+      <p>
+        Client modules represent a frontend component within your application and are compiled to
+        fully configured React+Vite applications.
+      </p>
+
+      <p>
+        Client modules live under <code className="inline-code">modules/client</code> and have the
+        following directory structure:
+      </p>
+
+      <FileTreeItem
+        label="<project-root>"
+        className="!p-4 block border border-slate-500 rounded-lg overflow-auto"
+        directory>
+        <FileTreeItem label="modules" directory>
+          <FileTreeItem label="client" directory>
+            <FileTreeItem label="<client-module>" directory>
+              <FileTreeItem
+                label="pages"
+                description="Contains component files which make up the compiled React+Vite application"
+                directory
+              />
+              <FileTreeItem
+                label="public"
+                description="Public directory of the compiled React+Vite application"
+                directory
+              />
+
+              <FileTreeItem
+                label="index.tsx"
+                description="The entry point into the React+Vite application"
+              />
+              <FileTreeItem
+                label="index.css"
+                description="Tailwind 4 powered stylesheet of the React+Vite application"
+              />
+              <FileTreeItem
+                label="root.tsx"
+                description="The root builder of the React+Vite application"
+              />
+            </FileTreeItem>
+          </FileTreeItem>
+        </FileTreeItem>
+      </FileTreeItem>
+
+      <HeaderAnchor as="h3" href="#client-module-features">
+        Features
+      </HeaderAnchor>
+
+      <ul className="list-disc pl-4">
+        <li>
+          <Link to={MainRoute.DIRECTORY_BASED_ROUTING_PAGE}>Directory Based Routing</Link>
+        </li>
+
+        <li>
+          <Link to={MainRoute.TAILWIND_CONFIGURATION_PAGE}>Tailwind Configuration</Link>
+        </li>
+
+        <li>
+          <Link to={MainRoute.ROOT_BUILDER_PAGE}>Root Builder</Link>
+        </li>
+
+        <li>
+          <Link to={MainRoute.PUBLIC_DIRECTORY_SUPPORT_PAGE}>Public Directory Support</Link>
+        </li>
+      </ul>
+
       <GuideNavigator
         prev={{ label: "Getting Started", path: MainRoute.GUIDE_PAGE }}
-        next={{ label: "Features", path: "" }}
+        next={{ label: "Features", path: MainRoute.FEATURES_PAGE }}
       />
     </div>
   );

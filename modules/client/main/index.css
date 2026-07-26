@@ -15,6 +15,21 @@
   button {
     @apply hover:cursor-pointer;
   }
+
+  table {
+    @apply border  border-slate-600;
+
+    tr {
+      & * {
+        @apply max-sm:!rounded-none;
+      }
+    }
+
+    th,
+    td {
+      @apply md:py-3;
+    }
+  }
 }
 
 @utility container {
@@ -30,11 +45,23 @@
     @apply text-2xl font-semibold leading-10;
   }
 
+  h3 {
+    @apply text-xl font-semibold leading-8;
+  }
+
+  h4 {
+    @apply text-lg font-semibold leading-4;
+  }
+
   a:not(.header-anchor) {
     @apply text-blue-300 underline;
   }
 
   code.inline-code {
     @apply text-sm bg-slate-800 px-1 py-0.5 rounded;
+  }
+
+  ul {
+    @apply space-y-2;
   }
 }

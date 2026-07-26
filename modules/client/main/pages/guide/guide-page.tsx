@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { HeaderAnchor } from "@/client/main/pages/guide/guide-header-anchor.tsx";
 import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
 import { MainRoute } from "@/client-sdk/main";
-import { CodeVariantTabs } from "@/shared/components/code-variant-tabs.tsx";
+import { CommandVariantTabs } from "@/shared/components/command-variant-tabs.tsx";
 import FiredeckPreviewImg from "@/client/main/assets/firedeck-preview.png";
 import FiredeckCliHelpImg from "@/client/main/assets/firedeck-cli-help.png";
 
@@ -24,7 +24,7 @@ export default function GuidePage() {
         manager.
       </p>
 
-      <CodeVariantTabs
+      <CommandVariantTabs
         activeId={activeCodeVariantId}
         variants={[
           { id: "npm", label: "NPM", code: "npm i -g firedeck-cli" },
@@ -47,7 +47,7 @@ export default function GuidePage() {
 
       <p>Create a new project using the command below:</p>
 
-      <CodeVariantTabs
+      <CommandVariantTabs
         activeId=""
         variants={[{ id: "", label: "Terminal", code: "firedeck init <dir>" }]}
         onChangeTab={() => {}}
@@ -64,7 +64,7 @@ export default function GuidePage() {
 
       <p>Start the Firedeck dev server using the command:</p>
 
-      <CodeVariantTabs
+      <CommandVariantTabs
         activeId=""
         variants={[{ id: "", label: "Terminal", code: "firedeck run" }]}
         onChangeTab={() => {}}
@@ -93,7 +93,7 @@ export default function GuidePage() {
 
       <p>Build your Firedeck project using the command:</p>
 
-      <CodeVariantTabs
+      <CommandVariantTabs
         activeId=""
         variants={[{ id: "", label: "Terminal", code: "firedeck build" }]}
         onChangeTab={() => {}}
@@ -109,7 +109,7 @@ export default function GuidePage() {
 
       <p>Deploy your Firedeck project to Firebase using the command:</p>
 
-      <CodeVariantTabs
+      <CommandVariantTabs
         activeId=""
         variants={[{ id: "", label: "Terminal", code: "firedeck deploy --alias <project-alias>" }]}
         onChangeTab={() => {}}

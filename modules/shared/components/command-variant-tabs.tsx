@@ -1,4 +1,4 @@
-import React from "react";
+import React, { ReactNode } from "react";
 import { TabItem, TabItems, TabPanel, Tabs } from "polymorphui/tabs";
 import { RiNpmjsFill } from "react-icons/ri";
 import { TbBrandYarn } from "react-icons/tb";
@@ -11,16 +11,16 @@ const iconMap: Record<string, React.JSX.Element> = {
 interface CodeVariant {
   id: string;
   label: string;
-  code: string;
+  code: ReactNode;
 }
 
-interface CodeVariantTabsProps {
+interface CommandVariantTabsProps {
   activeId: string;
   variants: CodeVariant[];
   onChangeTab: (variantId: string) => void;
 }
 
-export function CodeVariantTabs({ activeId, variants, onChangeTab }: CodeVariantTabsProps) {
+export function CommandVariantTabs({ activeId, variants, onChangeTab }: CommandVariantTabsProps) {
   return (
     <div>
       <Tabs
@@ -41,7 +41,7 @@ export function CodeVariantTabs({ activeId, variants, onChangeTab }: CodeVariant
 
         {variants.map((variant) => (
           <TabPanel key={variant.id} value={variant.id}>
-            <pre className="flex gap-2 p-4 bg-slate-950">
+            <pre className="flex gap-2 p-4 bg-slate-950 overflow-auto">
               <span className="pointer-events-none">$</span>
               <code className="whitespace-normal text-slate-400">{variant.code}</code>
             </pre>

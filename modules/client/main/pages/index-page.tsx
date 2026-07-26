@@ -8,7 +8,7 @@ import { Accordion, AccordionHeader, AccordionItem, AccordionPanel } from "polym
 import { FaQuestionCircle } from "react-icons/fa";
 import { FaSquareCaretRight } from "react-icons/fa6";
 
-const FIREDECK_COMPARISION_NOTES = [
+const FIREDECK_COMPARISON_NOTES = [
   ["⏳ Manually configure Vite", "⚡ Managed Vite frontend applications"],
   ["⏳ Manually configure React Router", "⚡ Directory based routing configured"],
   ["⏳ Manually configure Firebase", "⚡ Managed Firebase backend applications"],
@@ -124,12 +124,12 @@ export default function IndexPage() {
 
           <div className="overflow-auto">
             <Table
-              className="w-full md:max-w-3xl mx-auto sm:border  sm:border-slate-600 sm:[&_th]:py-3 sm:[&_td]:py-3"
+              className="w-full md:max-w-3xl mx-auto"
               columns={[
                 { id: "without-firedeck", label: "Without Firedeck", visible: true },
                 { id: "with-firedeck", label: "With Firedeck", visible: true },
               ]}>
-              {FIREDECK_COMPARISION_NOTES.map(([manual, auto], idx) => (
+              {FIREDECK_COMPARISON_NOTES.map(([manual, auto], idx) => (
                 <TableRow
                   key={idx}
                   cells={[

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { NavLink, Outlet } from "react-router";
 import { cn } from "polymorphui/utils";
 import { MainRoute } from "@/client-sdk/main.ts";
+import { ParentScrollManager } from "@/shared/components/parent-scroll-manager.tsx";
 
 interface NavItem {
   path: string;
@@ -24,8 +25,17 @@ const navSections: NavSection[] = [
   {
     label: "Guide",
     items: [
-      { label: "Features", path: "" },
-      { label: "CLI Reference", path: "" },
+      { label: "Features", path: MainRoute.FEATURES_PAGE },
+      { label: "CLI Reference", path: MainRoute.CLI_PAGE },
+    ],
+  },
+  {
+    label: "Client Module",
+    items: [
+      { label: "Directory Based Routing", path: MainRoute.DIRECTORY_BASED_ROUTING_PAGE },
+      { label: "Tailwind Configuration", path: MainRoute.TAILWIND_CONFIGURATION_PAGE },
+      { label: "Root Builder", path: MainRoute.ROOT_BUILDER_PAGE },
+      { label: "Public Directory Support", path: MainRoute.PUBLIC_DIRECTORY_SUPPORT_PAGE },
     ],
   },
 ];
@@ -47,12 +57,13 @@ export default function GuideLayout() {
         </div>
       </div>
 
-      <div className="flex-1 container flex flex-col md:flex-row overflow-hidden">
-        <div className="hidden md:block w-full max-w-44 overflow-auto border-r border-r-slate-800">
+      <div className="flex-1 container p-0 flex flex-col md:flex-row overflow-hidden">
+        <div className="hidden md:block w-full max-w-56 overflow-auto border-r border-r-slate-800">
           <NavMenu onNavLinkClick={() => handleToggleMenu(false)} />
         </div>
 
-        <div id="guide-outlet" className="flex-1 container max-md:p-0 overflow-auto">
+        <div id="guide-outlet" className="flex-1 container overflow-auto">
+          <ParentScrollManager />
           <Outlet />
         </div>
       </div>
@@ -84,7 +95,7 @@ interface NavMenuProps {
 
 function NavMenu({ onNavLinkClick }: NavMenuProps) {
   return (
-    <div className="flex flex-col container md:p-0 gap-4">
+    <div className="flex flex-col container gap-4">
       {navSections.map((navSection, sectionIdx) => (
         <div key={navSection.label + sectionIdx} className="">
           <h4 className="text-lg font-semibold">{navSection.label}</h4>
