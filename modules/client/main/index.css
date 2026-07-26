@@ -54,7 +54,11 @@
   }
 
   a:not(.header-anchor) {
-    @apply text-blue-300 underline;
+    @apply text-blue-300;
+
+    &:hover {
+      @apply underline;
+    }
   }
 
   code.inline-code {

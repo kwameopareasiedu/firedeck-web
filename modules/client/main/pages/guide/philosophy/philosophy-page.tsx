@@ -5,6 +5,10 @@ import { MainRoute } from "@/client-sdk/main.ts";
 import { FileTreeItem } from "@/shared/components/file-tree-item.tsx";
 import { Table, TableRow } from "polymorphui/table";
 import { Link } from "react-router";
+import { MdAltRoute } from "react-icons/md";
+import { SiTailwindcss } from "react-icons/si";
+import { IoIosCode } from "react-icons/io";
+import { AiOutlineGlobal } from "react-icons/ai";
 
 const MODULE_TYPES = [
   [
@@ -16,6 +20,29 @@ const MODULE_TYPES = [
     "Backend related code which compiles to a Firebase functions application and deploys to Firebase functions",
   ],
 ] as const;
+
+const CLIENT_MODULE_FEATURE_LINKS = [
+  {
+    icon: <MdAltRoute className="size-6" />,
+    path: MainRoute.DIRECTORY_BASED_ROUTING_PAGE,
+    label: "Directory Based Routing",
+  },
+  {
+    icon: <SiTailwindcss className="size-6" />,
+    path: MainRoute.TAILWIND_CONFIGURATION_PAGE,
+    label: "Tailwind Configuration",
+  },
+  {
+    icon: <IoIosCode className="size-6" />,
+    path: MainRoute.ROOT_BUILDER_PAGE,
+    label: "Root Builder",
+  },
+  {
+    icon: <AiOutlineGlobal className="size-6" />,
+    path: MainRoute.PUBLIC_DIRECTORY_SUPPORT_PAGE,
+    label: "Public Directory Support",
+  },
+];
 
 export default function PhilosophyPage() {
   return (
@@ -221,23 +248,16 @@ export default function PhilosophyPage() {
         Features
       </HeaderAnchor>
 
-      <ul className="list-disc pl-4">
-        <li>
-          <Link to={MainRoute.DIRECTORY_BASED_ROUTING_PAGE}>Directory Based Routing</Link>
-        </li>
-
-        <li>
-          <Link to={MainRoute.TAILWIND_CONFIGURATION_PAGE}>Tailwind Configuration</Link>
-        </li>
-
-        <li>
-          <Link to={MainRoute.ROOT_BUILDER_PAGE}>Root Builder</Link>
-        </li>
-
-        <li>
-          <Link to={MainRoute.PUBLIC_DIRECTORY_SUPPORT_PAGE}>Public Directory Support</Link>
-        </li>
-      </ul>
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        {CLIENT_MODULE_FEATURE_LINKS.map((link) => (
+          <Link
+            key={link.path}
+            to={link.path}
+            className="flex flex-col items-center justify-center gap-2 border border-slate-500 rounded-lg px-4 py-4 text-center md:py-8">
+            {link.icon} {link.label}
+          </Link>
+        ))}
+      </div>
 
       <GuideNavigator
         prev={{ label: "Getting Started", path: MainRoute.GUIDE_PAGE }}
