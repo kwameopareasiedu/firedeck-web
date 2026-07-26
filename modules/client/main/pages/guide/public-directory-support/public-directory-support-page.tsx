@@ -27,7 +27,10 @@ export default function PublicDirectorySupportPage() {
         of the compiled React+Vite application.
       </p>
 
-      <GuideNavigator prev={{ label: "Root Builder", path: MainRoute.ROOT_BUILDER_PAGE }} />
+      <GuideNavigator
+        prev={{ label: "Root Builder", path: MainRoute.ROOT_BUILDER_PAGE }}
+        next={{ label: "Backend Functions", path: MainRoute.BACKEND_FUNCTIONS_PAGE }}
+      />
     </div>
   );
 }

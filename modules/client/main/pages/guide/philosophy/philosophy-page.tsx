@@ -9,6 +9,7 @@ import { MdAltRoute } from "react-icons/md";
 import { SiTailwindcss } from "react-icons/si";
 import { IoIosCode } from "react-icons/io";
 import { AiOutlineGlobal } from "react-icons/ai";
+import { TbMathFunction } from "react-icons/tb";
 
 const MODULE_TYPES = [
   [
@@ -41,6 +42,14 @@ const CLIENT_MODULE_FEATURE_LINKS = [
     icon: <AiOutlineGlobal className="size-6" />,
     path: MainRoute.PUBLIC_DIRECTORY_SUPPORT_PAGE,
     label: "Public Directory Support",
+  },
+];
+
+const BACKEND_MODULE_FEATURE_LINKS = [
+  {
+    icon: <TbMathFunction className="size-6" />,
+    path: MainRoute.BACKEND_FUNCTIONS_PAGE,
+    label: "Backend Functions",
   },
 ];
 
@@ -250,6 +259,52 @@ export default function PhilosophyPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {CLIENT_MODULE_FEATURE_LINKS.map((link) => (
+          <Link
+            key={link.path}
+            to={link.path}
+            className="flex flex-col items-center justify-center gap-2 border border-slate-500 rounded-lg px-4 py-4 text-center md:py-8">
+            {link.icon} {link.label}
+          </Link>
+        ))}
+      </div>
+
+      <HeaderAnchor as="h2" href="#backend-modules">
+        Backend Modules
+      </HeaderAnchor>
+
+      <p>
+        Backend modules represent a backend component within your application and are compiled to
+        standalone Firebase function applications.
+      </p>
+
+      <p>
+        Backend modules live under <code className="inline-code">modules/backend</code> and have the
+        following directory structure:
+      </p>
+
+      <FileTreeItem
+        label="<project-root>"
+        className="!p-4 block border border-slate-500 rounded-lg overflow-auto"
+        directory>
+        <FileTreeItem label="modules" directory>
+          <FileTreeItem label="backend" directory>
+            <FileTreeItem label="<backend-module>" directory>
+              <FileTreeItem
+                label="functions"
+                description="Contains function files which make up the compiled Firebase functions application"
+                directory
+              />
+            </FileTreeItem>
+          </FileTreeItem>
+        </FileTreeItem>
+      </FileTreeItem>
+
+      <HeaderAnchor as="h3" href="#backend-module-features">
+        Features
+      </HeaderAnchor>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        {BACKEND_MODULE_FEATURE_LINKS.map((link) => (
           <Link
             key={link.path}
             to={link.path}

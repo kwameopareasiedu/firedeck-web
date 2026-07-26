@@ -38,6 +38,10 @@ const navSections: NavSection[] = [
       { label: "Public Directory Support", path: MainRoute.PUBLIC_DIRECTORY_SUPPORT_PAGE },
     ],
   },
+  {
+    label: "Backend Module",
+    items: [{ label: "Backend Functions", path: MainRoute.BACKEND_FUNCTIONS_PAGE }],
+  },
 ];
 
 export default function GuideLayout() {
