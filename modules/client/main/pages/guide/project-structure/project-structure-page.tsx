@@ -3,10 +3,13 @@ import { MainRoute } from "@/client-sdk/main.ts";
 import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
 import { HeaderAnchor } from "@/client/main/pages/guide/guide-header-anchor.tsx";
 import { FileTreeItem } from "@/shared/components/file-tree-item.tsx";
+import { Title } from "@/shared/components/title.tsx";
 
 export default function ProjectStructurePage() {
   return (
     <div className="space-y-4">
+      <Title>Project Structure</Title>
+
       <HeaderAnchor as="h1" href="#project-structure">
         Project Structure
       </HeaderAnchor>

@@ -7,6 +7,7 @@ import { Link } from "react-router";
 import { MainRoute } from "@/client-sdk/main.ts";
 import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
 import { CodeBlock } from "@/shared/components/code-block.tsx";
+import { Title } from "@/shared/components/title.tsx";
 
 const CLIENT_MODULE_FILE_PATTERNS = [
   ["*page.tsx", "The page component to display for the URL of the directory", "No"],
@@ -37,6 +38,8 @@ export default function ComponentName {
 export default function DirectoryBasedRouting() {
   return (
     <div className="space-y-4">
+      <Title>Directory Based Routing</Title>
+
       <Breadcrumbs>
         <BreadcrumbItem
           as={Link}
@@ -196,7 +199,7 @@ export default function DirectoryBasedRouting() {
       </ul>
 
       <GuideNavigator
-        prev={{ label: "CLI Reference", path: MainRoute.CLI_PAGE }}
+        prev={{ label: "CLI Reference", path: MainRoute.CLI_REFERENCE_PAGE }}
         next={{ label: "Tailwind Configuration", path: MainRoute.TAILWIND_CONFIGURATION_PAGE }}
       />
     </div>

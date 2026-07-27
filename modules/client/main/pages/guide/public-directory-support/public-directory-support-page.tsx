@@ -4,10 +4,13 @@ import { BreadcrumbItem, Breadcrumbs } from "polymorphui/breadcrumbs";
 import { Link } from "react-router";
 import { MainRoute } from "@/client-sdk/main.ts";
 import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
+import { Title } from "@/shared/components/title.tsx";
 
 export default function PublicDirectorySupportPage() {
   return (
     <div className="space-y-4">
+      <Title>Public Directory Support</Title>
+
       <Breadcrumbs>
         <BreadcrumbItem
           as={Link}

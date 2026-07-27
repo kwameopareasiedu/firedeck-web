@@ -14,7 +14,7 @@ interface NavSection {
   items: NavItem[];
 }
 
-const navSections: NavSection[] = [
+const NAV_SECTIONS: NavSection[] = [
   {
     label: "Introduction",
     items: [
@@ -28,7 +28,9 @@ const navSections: NavSection[] = [
       { label: "Project Structure", path: MainRoute.PROJECT_STRUCTURE_PAGE },
       { label: "Modules", path: MainRoute.MODULES_PAGE },
       { label: "Environment Variables", path: MainRoute.ENVIRONMENT_VARIABLES_PAGE },
-      { label: "CLI Reference", path: MainRoute.CLI_PAGE },
+      { label: "Firedeck Runtime", path: MainRoute.FIREDECK_RUNTIME_PAGE },
+      { label: "Client SDK", path: MainRoute.CLIENT_SDK_PAGE },
+      { label: "CLI Reference", path: MainRoute.CLI_REFERENCE_PAGE },
     ],
   },
   {
@@ -64,7 +66,7 @@ export default function GuideLayout() {
       </div>
 
       <div className="flex-1 container p-0 flex flex-col md:flex-row overflow-hidden">
-        <div className="hidden md:block w-full max-w-56 overflow-auto border-r border-r-slate-800">
+        <div className="hidden md:block w-full max-w-60 overflow-auto border-r border-r-slate-800">
           <NavMenu onNavLinkClick={() => handleToggleMenu(false)} />
         </div>
 
@@ -102,7 +104,7 @@ interface NavMenuProps {
 function NavMenu({ onNavLinkClick }: NavMenuProps) {
   return (
     <div className="flex flex-col container gap-4">
-      {navSections.map((navSection, sectionIdx) => (
+      {NAV_SECTIONS.map((navSection, sectionIdx) => (
         <div key={navSection.label + sectionIdx} className="">
           <h4 className="text-lg font-semibold">{navSection.label}</h4>
 
@@ -112,7 +114,7 @@ function NavMenu({ onNavLinkClick }: NavMenuProps) {
                 key={navItem.path + navIdx}
                 to={navItem.path}
                 className={({ isActive }) =>
-                  cn("block", isActive ? "text-white" : "text-slate-400")
+                  cn("block hover:text-white", isActive ? "text-white" : "text-slate-400")
                 }
                 onClick={onNavLinkClick}
                 end>

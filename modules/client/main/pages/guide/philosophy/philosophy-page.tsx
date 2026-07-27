@@ -2,10 +2,13 @@ import React from "react";
 import { HeaderAnchor } from "@/client/main/pages/guide/guide-header-anchor.tsx";
 import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
 import { MainRoute } from "@/client-sdk/main.ts";
+import { Title } from "@/shared/components/title.tsx";
 
 export default function PhilosophyPage() {
   return (
     <div className="space-y-4">
+      <Title>Philosophy</Title>
+
       <HeaderAnchor as="h1" href="#philosophy">
         Philosophy
       </HeaderAnchor>

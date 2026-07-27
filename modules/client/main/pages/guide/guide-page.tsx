@@ -5,12 +5,15 @@ import { MainRoute } from "@/client-sdk/main";
 import { CommandVariantTabs } from "@/shared/components/command-variant-tabs.tsx";
 import FiredeckPreviewImg from "@/client/main/assets/firedeck-preview.png";
 import FiredeckCliHelpImg from "@/client/main/assets/firedeck-cli-help.png";
+import { Title } from "@/shared/components/title.tsx";
 
 export default function GuidePage() {
   const [activeCodeVariantId, setActiveCodeVariantId] = useState("npm");
 
   return (
     <div className="space-y-4">
+      <Title>Getting Started</Title>
+
       <HeaderAnchor as="h1" href="#getting-started">
         Getting Started
       </HeaderAnchor>

@@ -3,6 +3,7 @@ import { MainRoute } from "@/client-sdk/main.ts";
 import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
 import { HeaderAnchor } from "@/client/main/pages/guide/guide-header-anchor.tsx";
 import { CodeBlock } from "@/shared/components/code-block.tsx";
+import { Title } from "@/shared/components/title.tsx";
 
 const COMBINED_ENV_FILE = `# "main" client module env variables. The "VITE_" prefix is required for Vite applications
 MAIN__VITE_API_URL=https://api.example.com
@@ -15,6 +16,8 @@ API__SERVICE_KEY=oiroinvowijref0928f2398`;
 export default function EnvironmentVariablesPage() {
   return (
     <div className="space-y-4">
+      <Title>Environment Variables</Title>
+
       <HeaderAnchor as="h1" href="#environment-variables">
         Environment Variables
       </HeaderAnchor>
@@ -74,7 +77,7 @@ export default function EnvironmentVariablesPage() {
 
       <GuideNavigator
         prev={{ label: "Modules", path: MainRoute.MODULES_PAGE }}
-        next={{ label: "CLI Reference", path: MainRoute.CLI_PAGE }}
+        next={{ label: "Firedeck Runtime", path: MainRoute.FIREDECK_RUNTIME_PAGE }}
       />
     </div>
   );

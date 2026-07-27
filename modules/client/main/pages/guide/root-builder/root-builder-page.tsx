@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { MainRoute } from "@/client-sdk/main.ts";
 import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
 import { CodeBlock } from "@/shared/components/code-block.tsx";
+import { Title } from "@/shared/components/title.tsx";
 
 const ROOT_EXAMPLE = `import type { ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -28,6 +29,8 @@ export default function RootBuilder(appRouter: ReactNode) {
 export default function RootBuilderPage() {
   return (
     <div className="space-y-4">
+      <Title>Root Builder</Title>
+
       <Breadcrumbs>
         <BreadcrumbItem
           as={Link}

@@ -9,6 +9,18 @@
 }
 
 @layer base {
+  ::-webkit-scrollbar {
+    @apply size-1.5;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-linear-30 from-purple-500 to-pink-300;
+  }
+
   html {
     @apply text-white;
   }

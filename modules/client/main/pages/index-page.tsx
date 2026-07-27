@@ -23,7 +23,7 @@ const FIREDECK_FAQS = [
         Vite offers amazing tooling, which is why Firedeck incorporates it to handle its frontend
         tooling. But that&apos;s it;{" "}
         <span className="italic font-semibold">Vite handles frontend tooling only</span>. Firedeck
-        is an full-stack meta framework that can handle{" "}
+        is a full-stack application compiler that can handle{" "}
         <span className="italic font-semibold">multiple </span> frontend and backend applications.
       </p>
 

@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { MainRoute } from "@/client-sdk/main.ts";
 import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
 import { CodeBlock } from "@/shared/components/code-block.tsx";
+import { Title } from "@/shared/components/title.tsx";
 
 const DEFAULT_BACKEND_FUNCTION_EXPORT = `import { onCall } from "firebase-functions/v2/https"; // HTTPS request handler
 // import { onDocumentUpdatedWithAuthContext } from "firebase-functions/v2/firestore"; // Firestore document update handler
@@ -18,6 +19,8 @@ export default onCall(async function (req) {
 export default function BackendFunctionsPage() {
   return (
     <div className="space-y-4">
+      <Title>Backend Functions</Title>
+
       <Breadcrumbs>
         <BreadcrumbItem
           as={Link}

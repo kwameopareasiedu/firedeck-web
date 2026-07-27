@@ -10,6 +10,7 @@ import { SiTailwindcss } from "react-icons/si";
 import { IoIosCode } from "react-icons/io";
 import { AiOutlineGlobal } from "react-icons/ai";
 import { TbMathFunction } from "react-icons/tb";
+import { Title } from "@/shared/components/title.tsx";
 
 const MODULE_TYPES = [
   [
@@ -56,6 +57,8 @@ const BACKEND_MODULE_FEATURE_LINKS = [
 export default function ModulesPage() {
   return (
     <div className="space-y-4">
+      <Title>Modules</Title>
+
       <HeaderAnchor as="h1" href="#modules">
         Modules
       </HeaderAnchor>
