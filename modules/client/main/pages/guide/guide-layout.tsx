@@ -25,7 +25,9 @@ const navSections: NavSection[] = [
   {
     label: "Guide",
     items: [
-      { label: "Features", path: MainRoute.FEATURES_PAGE },
+      { label: "Project Structure", path: MainRoute.PROJECT_STRUCTURE_PAGE },
+      { label: "Modules", path: MainRoute.MODULES_PAGE },
+      { label: "Environment Variables", path: MainRoute.ENVIRONMENT_VARIABLES_PAGE },
       { label: "CLI Reference", path: MainRoute.CLI_PAGE },
     ],
   },

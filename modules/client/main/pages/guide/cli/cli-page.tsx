@@ -6,7 +6,7 @@ export default function CliPage() {
   return (
     <div className="">
       <GuideNavigator
-        prev={{ label: "Features", path: MainRoute.FEATURES_PAGE }}
+        prev={{ label: "Features", path: "" }}
         next={{ label: "Directory Based Routing", path: MainRoute.DIRECTORY_BASED_ROUTING_PAGE }}
       />
     </div>

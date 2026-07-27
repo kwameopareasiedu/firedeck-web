@@ -69,7 +69,7 @@ export default defineConfig({
         },
         hosting: {
           main: {
-            siteId: "firedeck-docs-web",
+            siteId: "firedeck-web",
           },
         },
         firestore: {

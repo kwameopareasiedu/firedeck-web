@@ -11,8 +11,8 @@ export default function TailwindConfigurationPage() {
       <Breadcrumbs>
         <BreadcrumbItem
           as={Link}
-          to={{ pathname: MainRoute.PHILOSOPHY_PAGE, hash: "#client-module-features" }}>
-          Philosophy
+          to={{ pathname: MainRoute.MODULES_PAGE, hash: "#client-module-features" }}>
+          Modules
         </BreadcrumbItem>
         <BreadcrumbItem>Tailwind Configuration</BreadcrumbItem>
       </Breadcrumbs>

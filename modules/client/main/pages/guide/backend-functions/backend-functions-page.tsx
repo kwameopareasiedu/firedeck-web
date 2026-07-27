@@ -21,8 +21,8 @@ export default function BackendFunctionsPage() {
       <Breadcrumbs>
         <BreadcrumbItem
           as={Link}
-          to={{ pathname: MainRoute.PHILOSOPHY_PAGE, hash: "#backend-module-features" }}>
-          Philosophy
+          to={{ pathname: MainRoute.MODULES_PAGE, hash: "#backend-module-features" }}>
+          Modules
         </BreadcrumbItem>
         <BreadcrumbItem>Backend Functions</BreadcrumbItem>
       </Breadcrumbs>
@@ -61,7 +61,7 @@ export default function BackendFunctionsPage() {
         ⚡ Important Notes
       </HeaderAnchor>
 
-      <ul className="list-disc pl-4">
+      <ul>
         <li>
           Since a default export is used in the backend module function file, the generated name is
           based on the filename. E.g. a file named{" "}
@@ -74,7 +74,7 @@ export default function BackendFunctionsPage() {
             All functions in a backend module are compiled to one firebase execution unit.
           </span>
 
-          <ul className="list-disc pl-4 mt-2">
+          <ul className="mt-2">
             <li>
               As an example, if your backend module contains 5 function files, the compiled function
               will contain all 5 functions, even though only one is called by Firebase to handle an

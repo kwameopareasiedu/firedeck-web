@@ -40,8 +40,8 @@ export default function DirectoryBasedRouting() {
       <Breadcrumbs>
         <BreadcrumbItem
           as={Link}
-          to={{ pathname: MainRoute.PHILOSOPHY_PAGE, hash: "#client-module-features" }}>
-          Philosophy
+          to={{ pathname: MainRoute.MODULES_PAGE, hash: "#client-module-features" }}>
+          Modules
         </BreadcrumbItem>
         <BreadcrumbItem>Directory Based Routing</BreadcrumbItem>
       </Breadcrumbs>
@@ -137,7 +137,7 @@ export default function DirectoryBasedRouting() {
         ⚡ Important Notes
       </HeaderAnchor>
 
-      <ul className="list-disc pl-4">
+      <ul>
         <li>
           Client module routing is heavily inspired by{" "}
           <a href="https://nextjs.org/docs/app" target="_blank" rel="noreferrer noopener">

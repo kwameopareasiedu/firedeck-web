@@ -31,8 +31,8 @@ export default function RootBuilderPage() {
       <Breadcrumbs>
         <BreadcrumbItem
           as={Link}
-          to={{ pathname: MainRoute.PHILOSOPHY_PAGE, hash: "#client-module-features" }}>
-          Philosophy
+          to={{ pathname: MainRoute.MODULES_PAGE, hash: "#client-module-features" }}>
+          Modules
         </BreadcrumbItem>
         <BreadcrumbItem>Root Builder</BreadcrumbItem>
       </Breadcrumbs>

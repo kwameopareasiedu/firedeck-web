@@ -11,8 +11,8 @@ export default function PublicDirectorySupportPage() {
       <Breadcrumbs>
         <BreadcrumbItem
           as={Link}
-          to={{ pathname: MainRoute.PHILOSOPHY_PAGE, hash: "#client-module-features" }}>
-          Philosophy
+          to={{ pathname: MainRoute.MODULES_PAGE, hash: "#client-module-features" }}>
+          Modules
         </BreadcrumbItem>
         <BreadcrumbItem>Public Directory Support</BreadcrumbItem>
       </Breadcrumbs>
@@ -23,7 +23,7 @@ export default function PublicDirectorySupportPage() {
 
       <p>
         Each client module has a <code className="inline-code">public</code> directory. Changes made
-        to this directory are reflected to the <code className="inline-code">public</code> directory
+        to this directory are reflected in the <code className="inline-code">public</code> directory
         of the compiled React+Vite application.
       </p>
 
