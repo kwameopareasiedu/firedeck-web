@@ -81,4 +81,8 @@
   ul {
     @apply list-disc pl-4 space-y-2;
   }
+
+  ol {
+    @apply list-decimal pl-4 space-y-2;
+  }
 }

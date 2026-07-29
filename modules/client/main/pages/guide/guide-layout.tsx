@@ -30,6 +30,7 @@ const NAV_SECTIONS: NavSection[] = [
       { label: "Environment Variables", path: MainRoute.ENVIRONMENT_VARIABLES_PAGE },
       { label: "Firedeck Runtime", path: MainRoute.FIREDECK_RUNTIME_PAGE },
       { label: "Client SDK", path: MainRoute.CLIENT_SDK_PAGE },
+      { label: "Deployment", path: MainRoute.DEPLOYMENT_PAGE },
       { label: "CLI Reference", path: MainRoute.CLI_REFERENCE_PAGE },
     ],
   },
@@ -38,7 +39,7 @@ const NAV_SECTIONS: NavSection[] = [
     items: [
       { label: "Directory Based Routing", path: MainRoute.DIRECTORY_BASED_ROUTING_PAGE },
       { label: "Tailwind Configuration", path: MainRoute.TAILWIND_CONFIGURATION_PAGE },
-      { label: "Root Builder", path: MainRoute.ROOT_BUILDER_PAGE },
+      { label: "App Root Customization", path: MainRoute.APP_ROOT_CUSTOMIZATION_PAGE },
       { label: "Public Directory Support", path: MainRoute.PUBLIC_DIRECTORY_SUPPORT_PAGE },
     ],
   },

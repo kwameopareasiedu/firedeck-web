@@ -18,7 +18,7 @@ const queryClient = new QueryClient({
   },
 });
 
-export default function RootBuilder(appRouter: ReactNode) {
+export default function Root(appRouter: ReactNode) {
   return (
     <QueryClientProvider client={queryClient}>
       {appRouter}
@@ -26,10 +26,10 @@ export default function RootBuilder(appRouter: ReactNode) {
   );
 }`;
 
-export default function RootBuilderPage() {
+export default function AppRootCustomizationPage() {
   return (
     <div className="space-y-4">
-      <Title>Root Builder</Title>
+      <Title>App Root Customization</Title>
 
       <Breadcrumbs>
         <BreadcrumbItem
@@ -37,17 +37,18 @@ export default function RootBuilderPage() {
           to={{ pathname: MainRoute.MODULES_PAGE, hash: "#client-module-features" }}>
           Modules
         </BreadcrumbItem>
-        <BreadcrumbItem>Root Builder</BreadcrumbItem>
+        <BreadcrumbItem>App Root Customization</BreadcrumbItem>
       </Breadcrumbs>
 
-      <HeaderAnchor as="h1" href="#root-builder">
-        Root Builder
+      <HeaderAnchor as="h1" href="#app-root-customization">
+        App Root Customization
       </HeaderAnchor>
 
       <p>
-        Each client module has a <code className="inline-code">root.tsx</code> file which exports a
-        default function which is used to build the root of the resulting React app. You can use
-        this file to wrap the router with other providers.
+        Each client module has an <code className="inline-code">index.tsx</code> file which{" "}
+        <strong>default exports</strong>a component function which is used to build the root of the
+        resulting frontend application. You can use this file to wrap the router with other
+        providers.
       </p>
 
       <p>In the example below, we wrap our router with Tanstack Query provider:</p>

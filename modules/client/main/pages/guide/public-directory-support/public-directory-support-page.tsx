@@ -31,7 +31,7 @@ export default function PublicDirectorySupportPage() {
       </p>
 
       <GuideNavigator
-        prev={{ label: "Root Builder", path: MainRoute.ROOT_BUILDER_PAGE }}
+        prev={{ label: "App Root Customization", path: MainRoute.APP_ROOT_CUSTOMIZATION_PAGE }}
         next={{ label: "Backend Functions", path: MainRoute.BACKEND_FUNCTIONS_PAGE }}
       />
     </div>

@@ -35,7 +35,7 @@ export default function PhilosophyPage() {
         As mentioned earlier, Firedeck is an <strong>application compiler</strong> and not another
         &quot;<i>React framework</i>&quot; or a &quot;<i>Next.js killer</i>&quot;. It combines
         existing tools and technologies you probably already know and love in a cohesive,
-        predicatable way to for a fullstack platform for your application logic.
+        predicatable manner to create a fullstack platform for your application logic.
       </p>
 
       <HeaderAnchor as="h2" href="#tools">
@@ -83,18 +83,20 @@ export default function PhilosophyPage() {
       </HeaderAnchor>
 
       <p>
-        Firedeck is opinionated and isn&apos;t meant for every React developer. Firedeck is ideal
-        for projects that use:
+        Firedeck is opinionated and isn&apos;t meant for every fullstack developer. Firedeck is
+        ideal for projects that prefer:
       </p>
 
       <ul>
-        <li>React, Vite, React Router</li>
-        <li>Firebase Cloud Functions, Firebase Hosting</li>
+        <li>
+          React, Vite, React Router (<i>Vue, Solid coming soon</i>)
+        </li>
+        <li>Deploying to Google Firebase</li>
         <li>Directory based routing (Similar to Next.js)</li>
         <li>No SSR complexity</li>
       </ul>
 
-      <p>If your project adopts all of these tools and technologies, welcome aboard 🤝.</p>
+      <p>If your project preferences align with all of the above, welcome aboard 🤝.</p>
 
       <GuideNavigator
         prev={{ label: "Getting Started", path: MainRoute.GUIDE_PAGE }}

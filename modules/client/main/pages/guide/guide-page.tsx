@@ -5,7 +5,25 @@ import { MainRoute } from "@/client-sdk/main";
 import { CommandVariantTabs } from "@/shared/components/command-variant-tabs.tsx";
 import FiredeckPreviewImg from "@/client/main/assets/firedeck-preview.png";
 import FiredeckCliHelpImg from "@/client/main/assets/firedeck-cli-help.png";
+import FirebaseCreateProjectImg from "@/client/main/assets/firebase-create-project.png";
+import FiredeckProjectDeployedImg from "@/client/main/assets/firedeck-project-deployed.png";
 import { Title } from "@/shared/components/title.tsx";
+import { CodeBlock } from "@/shared/components/code-block.tsx";
+
+const FIREDECK_DEPLOY_CONFIG = `import { defineConfig } from "firedeck";
+
+export default defineConfig({
+  packageManager: {
+    name: "yarn",
+    version: "1.22.22",
+  },
+  firebase: {
+    projects: {
+      default: ["myawesomeproject-5aaca", ""],
+    },
+  },
+});
+`;
 
 export default function GuidePage() {
   const [activeCodeVariantId, setActiveCodeVariantId] = useState("npm");
@@ -36,7 +54,7 @@ export default function GuidePage() {
         onChangeTab={setActiveCodeVariantId}
       />
 
-      <div className="w-full md:max-w-1/2">
+      <div className="w-full md:max-w-3/4">
         <img
           src={FiredeckCliHelpImg}
           className="size-full object-contain"
@@ -110,11 +128,29 @@ export default function GuidePage() {
         Deploy Project To Firebase
       </HeaderAnchor>
 
-      <p>Deploy your Firedeck project to Firebase using the command:</p>
+      <p>1. Create a new project in your Firebase console. Take note of your project id</p>
+
+      <div className="w-full md:max-w-3/4">
+        <img
+          src={FirebaseCreateProjectImg}
+          className="size-full object-contain"
+          alt="New Firebase Project"
+        />
+      </div>
+
+      <p>
+        2. Register your firebase project id with an alias in the{" "}
+        <code className="inline-code">firedeck.config.ts</code> file at the root of your project. In
+        this example, our alias is <code className="inline-code">default</code>
+      </p>
+
+      <CodeBlock code={FIREDECK_DEPLOY_CONFIG} />
+
+      <p>3. Deploy your Firedeck project to Firebase using the command:</p>
 
       <CommandVariantTabs
         activeId=""
-        variants={[{ id: "", label: "Terminal", code: "firedeck deploy --alias <project-alias>" }]}
+        variants={[{ id: "", label: "Terminal", code: "firedeck deploy --alias default" }]}
         onChangeTab={() => {}}
       />
 
@@ -122,6 +158,16 @@ export default function GuidePage() {
         This deploys the built Vite applications to Firebase hosting and the built backend functions
         to Firebase cloud functions.
       </p>
+
+      <p>After a successful deployment, you should see this message in your console:</p>
+
+      <div className="w-full md:max-w-3/4">
+        <img
+          src={FiredeckProjectDeployedImg}
+          className="size-full object-contain"
+          alt="Firedeck Project Deployed"
+        />
+      </div>
 
       <GuideNavigator next={{ label: "Philosophy", path: MainRoute.PHILOSOPHY_PAGE }} />
     </div>

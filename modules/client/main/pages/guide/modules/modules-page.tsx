@@ -32,12 +32,12 @@ const CLIENT_MODULE_FEATURE_LINKS = [
   {
     icon: <SiTailwindcss className="size-6" />,
     path: MainRoute.TAILWIND_CONFIGURATION_PAGE,
-    label: "Tailwind Configuration",
+    label: "TailwindCSS 4 Configuration",
   },
   {
     icon: <IoIosCode className="size-6" />,
-    path: MainRoute.ROOT_BUILDER_PAGE,
-    label: "Root Builder",
+    path: MainRoute.APP_ROOT_CUSTOMIZATION_PAGE,
+    label: "App Root Customization",
   },
   {
     icon: <AiOutlineGlobal className="size-6" />,
@@ -117,16 +117,16 @@ export default function ModulesPage() {
               />
 
               <FileTreeItem
-                label="index.tsx"
-                description="The entry point into the React+Vite application"
+                label="index.html"
+                description="The entry point into the Vite application"
               />
               <FileTreeItem
                 label="index.css"
                 description="Tailwind 4 powered stylesheet of the React+Vite application"
               />
               <FileTreeItem
-                label="root.tsx"
-                description="The root builder of the React+Vite application"
+                label="index.tsx"
+                description="The entry point into the React application"
               />
             </FileTreeItem>
           </FileTreeItem>

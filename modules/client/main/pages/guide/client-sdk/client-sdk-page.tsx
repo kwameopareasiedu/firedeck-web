@@ -243,7 +243,7 @@ export default function ClientSdkPage() {
 
       <GuideNavigator
         prev={{ label: "Firedeck Runtime", path: MainRoute.FIREDECK_RUNTIME_PAGE }}
-        next={{ label: "CLI Reference", path: MainRoute.CLI_REFERENCE_PAGE }}
+        next={{ label: "Deployment", path: MainRoute.DEPLOYMENT_PAGE }}
       />
     </div>
   );

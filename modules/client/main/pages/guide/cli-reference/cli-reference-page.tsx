@@ -130,7 +130,7 @@ export default function CliReferencePage() {
       </ul>
 
       <GuideNavigator
-        prev={{ label: "Client SDK", path: MainRoute.CLIENT_SDK_PAGE }}
+        prev={{ label: "Deployment", path: MainRoute.DEPLOYMENT_PAGE }}
         next={{ label: "Directory Based Routing", path: MainRoute.DIRECTORY_BASED_ROUTING_PAGE }}
       />
     </div>

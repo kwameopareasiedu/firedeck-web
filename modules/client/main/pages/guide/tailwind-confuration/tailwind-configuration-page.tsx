@@ -39,7 +39,7 @@ export default function TailwindConfigurationPage() {
 
       <GuideNavigator
         prev={{ label: "Directory Based Routing", path: MainRoute.DIRECTORY_BASED_ROUTING_PAGE }}
-        next={{ label: "Root Builder", path: MainRoute.ROOT_BUILDER_PAGE }}
+        next={{ label: "App Root Customization", path: MainRoute.APP_ROOT_CUSTOMIZATION_PAGE }}
       />
     </div>
   );
