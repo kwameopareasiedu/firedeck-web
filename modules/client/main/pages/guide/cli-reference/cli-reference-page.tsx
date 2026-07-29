@@ -60,10 +60,12 @@ export default function CliReferencePage() {
 
       <ul>
         <li>
-          <code className="inline-code">--alias &lt;alias&gt;</code> firebase alias to compile for
+          <code className="inline-code">--mode</code> project mode to compile for [&apos;
+          <code className="inline-code">dev</code>&apos;, &apos;
+          <code className="inline-code">build</code>&apos;]
         </li>
         <li>
-          <code className="inline-code">--explain</code> print the changes applied to the runtime
+          <code className="inline-code">--alias &lt;alias&gt;</code> firebase alias to compile for
         </li>
       </ul>
 
@@ -81,9 +83,6 @@ export default function CliReferencePage() {
         <li>
           <code className="inline-code">--alias &lt;alias&gt;</code> firebase alias to run on
         </li>
-        <li>
-          <code className="inline-code">--explain</code> print the changes applied to the runtime
-        </li>
       </ul>
 
       <HeaderAnchor as="h2" href="#build">
@@ -99,9 +98,6 @@ export default function CliReferencePage() {
       <ul>
         <li>
           <code className="inline-code">--alias &lt;alias&gt;</code> firebase alias to build for
-        </li>
-        <li>
-          <code className="inline-code">--explain</code> print the changes applied to the runtime
         </li>
       </ul>
 
