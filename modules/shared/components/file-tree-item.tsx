@@ -28,7 +28,9 @@ export function FileTreeItem({
 
         {description && <hr className="flex-1 min-w-12 border-dashed opacity-15" />}
 
-        {description && <p className="text-slate-400 text-right">{description}</p>}
+        {description && (
+          <p className="text-slate-500 dark:text-slate-400 text-right">{description}</p>
+        )}
       </div>
 
       {children}

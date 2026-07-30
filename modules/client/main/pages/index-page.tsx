@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Button } from "polymorphui/button";
 import FiredeckPipelineImg from "@/client/main/assets/firedeck-pipeline.png";
+import FiredeckPipelineWhiteImg from "@/client/main/assets/firedeck-pipeline-white.png";
 import { Link } from "react-router";
 import { MainRoute } from "@/client-sdk/main.ts";
 import { Table, TableRow } from "polymorphui/table";
@@ -83,17 +84,17 @@ export default function IndexPage() {
             Firedeck
           </p>
 
-          <h3 className="text-3xl text-center lg:text-left lg:text-5xl">
+          <h3 className="text-3xl text-center dark:text-white lg:text-left lg:text-5xl">
             A batteries-included application <strong>compiler</strong> for Firebase-backed React
             SPAs.
           </h3>
 
-          <p className="text-center lg:text-left">
+          <p className="text-center dark:text-white lg:text-left">
             Not another &quot;<i>React framework</i>&quot; or a &quot;<i>Next.js killer</i>
             &quot;. We have many of those already.
           </p>
 
-          <p className="text-center lg:text-left">
+          <p className="text-center dark:text-white lg:text-left">
             <strong>Firedeck</strong> compiles your project modules into a fully managed{" "}
             <a
               href="https://turborepo.dev"
@@ -114,13 +115,22 @@ export default function IndexPage() {
         </div>
 
         <div className="col-span-1 lg:col-span-5 lg:p-8">
-          <img src={FiredeckPipelineImg} className="object-contain size-full" alt="Firedeck" />
+          <img
+            src={FiredeckPipelineImg}
+            className="dark:hidden object-contain size-full"
+            alt="Firedeck"
+          />
+          <img
+            src={FiredeckPipelineWhiteImg}
+            className="hidden dark:block object-contain size-full"
+            alt="Firedeck"
+          />
         </div>
       </div>
 
-      <div className="bg-gray-900 py-8">
+      <div className="bg-slate-200 dark:bg-gray-900 py-8">
         <div className="container space-y-8">
-          <h1 className="text-center font-bold text-2xl">Why Firedeck?</h1>
+          <h1 className="text-center font-bold text-2xl dark:text-white">Why Firedeck?</h1>
 
           <div className="overflow-auto">
             <Table
@@ -135,9 +145,12 @@ export default function IndexPage() {
                   cells={[
                     {
                       id: "without-firedeck",
-                      render: () => <p className="text-white">{manual}</p>,
+                      render: () => <p className="dark:text-white">{manual}</p>,
                     },
-                    { id: "with-firedeck", render: () => <p className="text-white">{auto}</p> },
+                    {
+                      id: "with-firedeck",
+                      render: () => <p className="dark:text-white">{auto}</p>,
+                    },
                   ]}
                 />
               ))}
@@ -149,17 +162,17 @@ export default function IndexPage() {
               {FIREDECK_FAQS.map(([question, answer]) => (
                 <AccordionItem key={question} value={question}>
                   <AccordionHeader
-                    className="flex items-center gap-2 h-auto bg-black p-4 data-[open=true]:border-b data-[open=true]:border-b-slate-800"
+                    className="flex items-center gap-2 h-auto bg-white dark:bg-black p-4 data-[open=true]:border-b data-[open=true]:border-b-slate-200 data-[open=true]:dark:border-b-slate-800"
                     data-open={openFaqs.includes(question)}>
-                    <FaQuestionCircle />
-                    <p className="flex-1 font-semibold">{question}</p>
+                    <FaQuestionCircle className="dark:text-white" />
+                    <p className="flex-1 font-semibold dark:text-white">{question}</p>
                     <FaSquareCaretRight
-                      className="data-[open=true]:rotate-90 transition-transform"
+                      className="data-[open=true]:rotate-90 transition-transform dark:text-white"
                       data-open={openFaqs.includes(question)}
                     />
                   </AccordionHeader>
 
-                  <AccordionPanel>{answer}</AccordionPanel>
+                  <AccordionPanel className="dark:text-white">{answer}</AccordionPanel>
                 </AccordionItem>
               ))}
             </Accordion>

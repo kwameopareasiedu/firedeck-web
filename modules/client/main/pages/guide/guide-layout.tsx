@@ -58,9 +58,11 @@ export default function GuideLayout() {
 
   return (
     <div className="relative h-full flex flex-col overflow-hidden">
-      <div className="md:hidden border-b border-slate-800">
+      <div className="md:hidden border-b border-b-slate-200 dark:border-b-slate-800">
         <div className="container">
-          <button className="flex items-center gap-2" onClick={() => handleToggleMenu()}>
+          <button
+            className="flex items-center gap-2 dark:text-white"
+            onClick={() => handleToggleMenu()}>
             Menu
           </button>
         </div>
@@ -88,7 +90,7 @@ export default function GuideLayout() {
 
       <div
         className={cn(
-          "md:hidden absolute left-0 top-0 size-full max-w-3/4 bg-slate-900 z-10 -translate-x-full transition-transform overflow-auto",
+          "md:hidden absolute left-0 top-0 size-full max-w-3/4 bg-white dark:bg-slate-900 z-10 -translate-x-full transition-transform overflow-auto",
           "data-[open=true]:translate-x-0",
         )}
         data-open={menuOpen}>
@@ -115,7 +117,10 @@ function NavMenu({ onNavLinkClick }: NavMenuProps) {
                 key={navItem.path + navIdx}
                 to={navItem.path}
                 className={({ isActive }) =>
-                  cn("block hover:text-white", isActive ? "text-white" : "text-slate-400")
+                  cn(
+                    "block hover:text-black hover:dark:text-white",
+                    isActive ? "text-black dark:text-white" : "text-slate-400",
+                  )
                 }
                 onClick={onNavLinkClick}
                 end>

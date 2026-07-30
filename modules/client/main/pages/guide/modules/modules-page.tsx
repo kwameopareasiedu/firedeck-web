@@ -77,8 +77,11 @@ export default function ModulesPage() {
           <TableRow
             key={idx}
             cells={[
-              { id: "type", render: () => <code className="text-white inline-code">{label}</code> },
-              { id: "description", render: () => <p className="text-white">{description}</p> },
+              {
+                id: "type",
+                render: () => <code className="dark:text-white inline-code">{label}</code>,
+              },
+              { id: "description", render: () => <p className="dark:text-white">{description}</p> },
             ]}
           />
         ))}
