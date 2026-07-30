@@ -105,7 +105,7 @@ export default function IndexLayout() {
         data-open={menuOpen}>
         <div className="container flex flex-col">
           <div className="w-48">
-            <AppLogo className="object-contain data-[type=mobile]:hidden data-[type=mobile-dark]:hidden data-[type=desktop]:block data-[type=desktop]:dark:hidden data-[type=desktop-dark]:dark:block" />
+            <AppLogo className="object-contain data-[type=mobile]:hidden data-[type=desktop]:block" />
           </div>
 
           <div>
