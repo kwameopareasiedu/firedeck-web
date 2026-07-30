@@ -120,10 +120,6 @@ export default function CliReferencePage() {
           cloud functions to deploy in a batch
         </li>
         <li>
-          <code className="inline-code">--no-build</code> skip project build{" "}
-          <span className="text-yellow-300">(⚠: may deploy stale project)</span>
-        </li>
-        <li>
           <code className="inline-code">--dry-run</code> validate and build project without actually
           deploying to firebase
         </li>
