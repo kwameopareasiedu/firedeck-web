@@ -137,7 +137,7 @@ export default function ClientSdkPage() {
       <p>Now, to answer the earlier question.</p>
 
       <p>
-        Each client module is essentially and frontend application, and thus must have its own app
+        Each client module is essentially a frontend application, and thus must have its own app
         configuration object to which all <code className="inline-code">httpsCallable</code> usages
         are scoped.
       </p>

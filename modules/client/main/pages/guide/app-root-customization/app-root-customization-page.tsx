@@ -46,7 +46,7 @@ export default function AppRootCustomizationPage() {
 
       <p>
         Each client module has an <code className="inline-code">index.tsx</code> file which{" "}
-        <strong>default exports</strong>a component function which is used to build the root of the
+        <strong>default exports</strong> a component function used to build the root of the
         resulting frontend application. You can use this file to wrap the router with other
         providers.
       </p>

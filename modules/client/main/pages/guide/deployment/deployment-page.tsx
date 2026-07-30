@@ -165,21 +165,21 @@ export default function DeploymentPage() {
 
             <li>
               There might be some instances where the auto-generated app configuration or hosting
-              site might already exist on Firebase. If these rare cases, you can set your{" "}
+              site might already exist on Firebase. In these rare cases, you can set your{" "}
               <strong>unique-suffix</strong> string to a random string, which is appended to the the
               auto-generated name.
             </li>
           </ul>
         </li>
 
-        <li>Firedeck builds all your project client and backend modules</li>
+        <li>Firedeck builds all your project client and backend modules.</li>
         <li>
-          Firedeck deploys the built frontend applications to hosting first, then deploys the built
-          firebase function applications in batches.
+          Firedeck deploys the built frontend applications to hosting first, then it deploys the
+          built firebase function applications in batches.
           <ul className="mt-2">
             <li>
               Batch deployment of functions helps prevent Firebase rate limiting if you have a lot
-              of function files to deploy
+              of function files to deploy.
             </li>
 
             <li>
@@ -187,7 +187,7 @@ export default function DeploymentPage() {
               <code className="inline-code">
                 --functions-batch-size {"<"}number{">"}
               </code>{" "}
-              option
+              option.
             </li>
 
             <li>The default batch size is 25.</li>

@@ -73,7 +73,7 @@ export default function ConfigPage() {
       </p>
 
       <p>
-        Prior compilation, the <code className="inline-code">firedeck.config.ts</code> at the
+        Prior to compilation, the <code className="inline-code">firedeck.config.ts</code> at the
         project root is evaluated, and the returned config controls how Firedeck acts on your
         project.
       </p>

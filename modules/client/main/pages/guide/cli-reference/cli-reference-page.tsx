@@ -13,7 +13,7 @@ export default function CliReferencePage() {
         CLI Reference
       </HeaderAnchor>
 
-      <HeaderAnchor as="h2" href="#init">
+      <HeaderAnchor as="h2" className="inline-code" href="#init">
         <span className="font-mono">firedeck init [options] &lt;rootDir&gt;</span>
       </HeaderAnchor>
 
@@ -29,7 +29,7 @@ export default function CliReferencePage() {
         </li>
       </ul>
 
-      <HeaderAnchor as="h2" href="#create-module">
+      <HeaderAnchor as="h2" className="inline-code" href="#create-module">
         <span className="font-mono">firedeck module [options] &lt;moduleName&gt;</span>
       </HeaderAnchor>
 
@@ -48,7 +48,7 @@ export default function CliReferencePage() {
         </li>
       </ul>
 
-      <HeaderAnchor as="h2" href="#compile">
+      <HeaderAnchor as="h2" className="inline-code" href="#compile">
         <span className="font-mono">firedeck compile [options]</span>
       </HeaderAnchor>
 
@@ -69,7 +69,7 @@ export default function CliReferencePage() {
         </li>
       </ul>
 
-      <HeaderAnchor as="h2" href="#run">
+      <HeaderAnchor as="h2" className="inline-code" href="#run">
         <span className="font-mono">firedeck run [options]</span>
       </HeaderAnchor>
 
@@ -85,7 +85,7 @@ export default function CliReferencePage() {
         </li>
       </ul>
 
-      <HeaderAnchor as="h2" href="#build">
+      <HeaderAnchor as="h2" className="inline-code" href="#build">
         <span className="font-mono">firedeck build [options]</span>
       </HeaderAnchor>
 
@@ -101,7 +101,7 @@ export default function CliReferencePage() {
         </li>
       </ul>
 
-      <HeaderAnchor as="h2" href="#deploy">
+      <HeaderAnchor as="h2" className="inline-code" href="#deploy">
         <span className="font-mono">firedeck deploy [options]</span>
       </HeaderAnchor>
 

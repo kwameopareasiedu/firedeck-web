@@ -128,7 +128,7 @@ export default function GuidePage() {
         Deploy Project To Firebase
       </HeaderAnchor>
 
-      <p>1. Create a new project in your Firebase console. Take note of your project id</p>
+      <p>1. Create a new project in your Firebase console. Take note of your project id.</p>
 
       <div className="w-full md:max-w-3/4">
         <img
@@ -141,7 +141,7 @@ export default function GuidePage() {
       <p>
         2. Register your firebase project id with an alias in the{" "}
         <code className="inline-code">firedeck.config.ts</code> file at the root of your project. In
-        this example, our alias is <code className="inline-code">default</code>
+        this example, our alias is <code className="inline-code">default</code>.
       </p>
 
       <CodeBlock code={FIREDECK_DEPLOY_CONFIG} />
