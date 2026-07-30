@@ -1,6 +1,6 @@
 import React from "react";
 import { Title } from "@/shared/components/title.tsx";
-import { HeaderAnchor } from "@/client/main/pages/guide/guide-header-anchor.tsx";
+import { HeaderAnchor } from "@/shared/components/header-anchor.tsx";
 import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
 import { MainRoute } from "@/client-sdk/main.ts";
 import FirebaseCreateProjectImg from "@/client/main/assets/firebase-create-project.png";

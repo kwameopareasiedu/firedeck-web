@@ -1,5 +1,5 @@
 import React from "react";
-import { HeaderAnchor } from "@/client/main/pages/guide/guide-header-anchor.tsx";
+import { HeaderAnchor } from "@/shared/components/header-anchor.tsx";
 import { FileTreeItem } from "@/shared/components/file-tree-item.tsx";
 import { Table, TableRow } from "polymorphui/table";
 import { BreadcrumbItem, Breadcrumbs } from "polymorphui/breadcrumbs";

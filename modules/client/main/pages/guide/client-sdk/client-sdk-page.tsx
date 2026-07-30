@@ -1,7 +1,7 @@
 import React from "react";
 import { MainRoute } from "@/client-sdk/main.ts";
 import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
-import { HeaderAnchor } from "@/client/main/pages/guide/guide-header-anchor.tsx";
+import { HeaderAnchor } from "@/shared/components/header-anchor.tsx";
 import { Title } from "@/shared/components/title.tsx";
 import { Link } from "react-router";
 import { FileTreeItem } from "@/shared/components/file-tree-item.tsx";

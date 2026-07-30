@@ -1,5 +1,5 @@
 import React from "react";
-import { HeaderAnchor } from "@/client/main/pages/guide/guide-header-anchor.tsx";
+import { HeaderAnchor } from "@/shared/components/header-anchor.tsx";
 import { GuideNavigator } from "@/client/main/pages/guide/guide-navigator.tsx";
 import { MainRoute } from "@/client-sdk/main.ts";
 import { Title } from "@/shared/components/title.tsx";

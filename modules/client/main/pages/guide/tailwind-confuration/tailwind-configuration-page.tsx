@@ -1,5 +1,5 @@
 import React from "react";
-import { HeaderAnchor } from "@/client/main/pages/guide/guide-header-anchor.tsx";
+import { HeaderAnchor } from "@/shared/components/header-anchor.tsx";
 import { BreadcrumbItem, Breadcrumbs } from "polymorphui/breadcrumbs";
 import { Link } from "react-router";
 import { MainRoute } from "@/client-sdk/main.ts";

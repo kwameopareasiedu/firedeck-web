@@ -49,7 +49,7 @@
   @apply w-full sm:max-w-[540px] md:max-w-[720px] lg:max-w-[960px] xl:max-w-[1140px] mx-auto p-6;
 }
 
-#guide-outlet {
+#guide-outlet, #config-outlet {
   h1 {
     @apply text-3xl font-bold leading-16;
   }
@@ -74,7 +74,7 @@
     }
   }
 
-  code.inline-code {
+  .inline-code {
     @apply text-sm bg-slate-800 px-1 py-0.5 rounded;
   }
 
