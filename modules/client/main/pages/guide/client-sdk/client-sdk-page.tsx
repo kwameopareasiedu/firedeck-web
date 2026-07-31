@@ -20,8 +20,8 @@ const FIREBASE_APP_CONFIG = `const firebaseConfig = {
 const CLIENT_ROUTING_EXAMPLE = `/* modules/client/main/pages/index-page.tsx */
 
 import { Link, useNavigate } from "react-router";
-import { AdminRoute } from "@/client-sdk/admin-api"; // Auto-generated SDK file
-import { MainRoute } from "@/client-sdk/main-api"; // Auto-generated SDK file
+import { AdminRoute } from "@/client-sdk/admin.ts"; // Auto-generated SDK file
+import { MainRoute } from "@/client-sdk/main.ts"; // Auto-generated SDK file
 
 export function IndexPage() {
   const navigate = useNavigate();
@@ -99,11 +99,11 @@ export default function ClientSdkPage() {
         <FileTreeItem label="firedeck" className="text-slate-400" directory>
           <FileTreeItem label="client-sdk" directory>
             <FileTreeItem
-              label="admin-api.ts"
+              label="admin.ts"
               description={'Generated SDK source file for "admin" client module'}
             />
             <FileTreeItem
-              label="main-api.ts"
+              label="main.ts"
               description={'Generated SDK source file for "main" client module'}
             />
             <FileTreeItem label="..." />
@@ -122,8 +122,8 @@ export default function ClientSdkPage() {
 
       <p>
         You&apos;ll notice that each client module has a corresponding{" "}
-        <code className="inline-code">*-api.ts</code> file in the SDK directory. Why is this, you
-        might ask? Why not one unified SDK file all client modules can use?
+        <code className="inline-code">*.ts</code> file in the SDK directory. Why is this, you might
+        ask? Why not one unified SDK file all client modules can use?
       </p>
 
       <p>
@@ -209,10 +209,7 @@ export default function ClientSdkPage() {
           file. As an example, in{" "}
           <code className="inline-code">modules/client/main/pages/index-page.tsx</code>, you would
           use the{" "}
-          <code className="inline-code">
-            import {"{}"} from &quot;@/sdk/client/main-api.ts&quot;;
-          </code>
-          .
+          <code className="inline-code">import {"{}"} from &quot;@/sdk/client/main.ts&quot;;</code>.
         </li>
 
         <li>

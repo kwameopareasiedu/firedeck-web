@@ -79,9 +79,14 @@ export default function ModulesPage() {
             cells={[
               {
                 id: "type",
-                render: () => <code className="dark:text-white inline-code">{label}</code>,
+                render: () => (
+                  <code className="text-black dark:text-white inline-code">{label}</code>
+                ),
               },
-              { id: "description", render: () => <p className="dark:text-white">{description}</p> },
+              {
+                id: "description",
+                render: () => <p className="text-black dark:text-white">{description}</p>,
+              },
             ]}
           />
         ))}

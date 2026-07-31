@@ -20,12 +20,8 @@
     @apply bg-linear-30 from-purple-500 to-pink-300;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  p {
-    @apply dark:text-white;
+  html {
+    @apply text-black dark:text-white;
   }
 
   button {

@@ -7,7 +7,9 @@ import { MainRoute } from "@/client-sdk/main.ts";
 import { Table, TableRow } from "polymorphui/table";
 import { Accordion, AccordionHeader, AccordionItem, AccordionPanel } from "polymorphui/accordion";
 import { FaQuestionCircle } from "react-icons/fa";
-import { FaSquareCaretRight } from "react-icons/fa6";
+import { FaLinux, FaSquareCaretRight, FaWindows } from "react-icons/fa6";
+import { SiMacos } from "react-icons/si";
+import { Tooltip } from "polymorphui/tooltip";
 
 const FIREDECK_COMPARISON_NOTES = [
   ["⏳ Manually configure Vite", "⚡ Managed Vite frontend applications"],
@@ -80,21 +82,33 @@ export default function IndexPage() {
     <div className="h-full py-8 overflow-auto space-y-8">
       <div className="container grid grid-cols-1 gap-12 lg:grid-cols-9">
         <div className="flex flex-col gap-4 col-span-1 lg:col-span-4">
-          <p className="text-center font-bold tracking-wider text-slate-400 lg:text-left">
-            Firedeck
-          </p>
+          <div className="flex items-center justify-center md:justify-start gap-1.5">
+            <p className="font-bold tracking-wider text-slate-400 lg:text-left">Firedeck</p>
 
-          <h3 className="text-3xl text-center dark:text-white lg:text-left lg:text-5xl">
+            <Tooltip description="Linux">
+              <FaLinux />
+            </Tooltip>
+
+            <Tooltip description="Windows">
+              <FaWindows />
+            </Tooltip>
+
+            <Tooltip description="Mac OS">
+              <SiMacos className="text-4xl" />
+            </Tooltip>
+          </div>
+
+          <h3 className="text-3xl text-center lg:text-left lg:text-5xl">
             A batteries-included application <strong>compiler</strong> for Firebase-backed React
             SPAs.
           </h3>
 
-          <p className="text-center dark:text-white lg:text-left">
+          <p className="text-center lg:text-left">
             Not another &quot;<i>React framework</i>&quot; or a &quot;<i>Next.js killer</i>
             &quot;. We have many of those already.
           </p>
 
-          <p className="text-center dark:text-white lg:text-left">
+          <p className="text-center lg:text-left">
             <strong>Firedeck</strong> compiles your project modules into a fully managed{" "}
             <a
               href="https://turborepo.dev"
@@ -130,7 +144,7 @@ export default function IndexPage() {
 
       <div className="bg-slate-200 dark:bg-gray-900 py-8">
         <div className="container space-y-8">
-          <h1 className="text-center font-bold text-2xl dark:text-white">Why Firedeck?</h1>
+          <h1 className="text-center font-bold text-2xl ">Why Firedeck?</h1>
 
           <div className="overflow-auto">
             <Table
@@ -143,14 +157,8 @@ export default function IndexPage() {
                 <TableRow
                   key={idx}
                   cells={[
-                    {
-                      id: "without-firedeck",
-                      render: () => <p className="dark:text-white">{manual}</p>,
-                    },
-                    {
-                      id: "with-firedeck",
-                      render: () => <p className="dark:text-white">{auto}</p>,
-                    },
+                    { id: "without-firedeck", render: () => <p>{manual}</p> },
+                    { id: "with-firedeck", render: () => <p>{auto}</p> },
                   ]}
                 />
               ))}
@@ -164,15 +172,15 @@ export default function IndexPage() {
                   <AccordionHeader
                     className="flex items-center gap-2 h-auto bg-white dark:bg-black p-4 data-[open=true]:border-b data-[open=true]:border-b-slate-200 data-[open=true]:dark:border-b-slate-800"
                     data-open={openFaqs.includes(question)}>
-                    <FaQuestionCircle className="dark:text-white" />
-                    <p className="flex-1 font-semibold dark:text-white">{question}</p>
+                    <FaQuestionCircle />
+                    <p className="flex-1 font-semibold ">{question}</p>
                     <FaSquareCaretRight
-                      className="data-[open=true]:rotate-90 transition-transform dark:text-white"
+                      className="data-[open=true]:rotate-90 transition-transform"
                       data-open={openFaqs.includes(question)}
                     />
                   </AccordionHeader>
 
-                  <AccordionPanel className="dark:text-white">{answer}</AccordionPanel>
+                  <AccordionPanel>{answer}</AccordionPanel>
                 </AccordionItem>
               ))}
             </Accordion>

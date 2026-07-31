@@ -21,17 +21,17 @@ export default function NotFoundPage() {
         />
       </div>
 
-      <h2 className="text-4xl text-center text-white font-bold text-shadow-sm text-shadow-white mb-2">
+      <h2 className="text-4xl text-center font-bold text-shadow-sm text-shadow-white mb-2">
         Page Not Found
       </h2>
 
-      <p className="text-center text-white">
+      <p className="text-center">
         The requested page does not exist or has been moved permanently.
       </p>
 
       <Link to={MainRoute.INDEX_PAGE}>
         <button
-          className="border border-slate-500 rounded-lg px-3.5 py-1 text-sm font-semibold text-white hover:border-white hover:cursor-pointer"
+          className="border border-slate-500 rounded-lg px-3.5 py-1 text-sm font-semibold hover:border-white hover:cursor-pointer"
           onClick={() => {}}>
           Home
         </button>

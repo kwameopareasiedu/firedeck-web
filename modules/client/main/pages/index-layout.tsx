@@ -16,16 +16,8 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  {
-    path: MainRoute.GUIDE_PAGE,
-    icon: <TbArrowGuide className="dark:text-white" />,
-    label: "Guide",
-  },
-  {
-    path: MainRoute.CONFIG_PAGE,
-    icon: <LuSettings className="dark:text-white" />,
-    label: "Config",
-  },
+  { path: MainRoute.GUIDE_PAGE, icon: <TbArrowGuide />, label: "Guide" },
+  { path: MainRoute.CONFIG_PAGE, icon: <LuSettings />, label: "Config" },
 ];
 
 export default function IndexLayout() {
@@ -53,7 +45,7 @@ export default function IndexLayout() {
                 className={({ isActive }) =>
                   cn(
                     "flex items-center gap-2 w-full transition-all dark:text-slate-400 hover:bg-white/5 hover:text-slate-400 dark:hover:text-white",
-                    isActive && "dark:text-white font-semibold",
+                    isActive && "font-semibold",
                   )
                 }
                 onClick={() => handleToggleMenu(false)}>
@@ -69,7 +61,7 @@ export default function IndexLayout() {
             type="button"
             className="md:hidden aspect-square p-2 rounded border border-slate-500"
             onClick={() => handleToggleMenu()}>
-            <CiMenuFries className="dark:text-white" />
+            <CiMenuFries />
           </button>
 
           <Tooltip description="Github Repository">
@@ -78,7 +70,7 @@ export default function IndexLayout() {
               className="hidden md:block aspect-square border dark:border-white p-1.5 rounded-md"
               target="_blank"
               rel="noreferrer noopener">
-              <FaGithub className="dark:text-white" />
+              <FaGithub />
             </a>
           </Tooltip>
         </div>
@@ -86,6 +78,11 @@ export default function IndexLayout() {
 
       <div className="flex-1 overflow-hidden">
         <Outlet />
+      </div>
+
+      <div className="py-2 flex items-center justify-center gap-1">
+        <p className="text-center">Docs built with</p>
+        <AppLogo className="w-24 mt-1 data-[type=mobile]:hidden data-[type=desktop]:block" />
       </div>
 
       <div
@@ -116,7 +113,7 @@ export default function IndexLayout() {
                 className="flex items-center gap-2 w-full py-3.5 border-b border-b-slate-300 dark:border-b-slate-300 transition-all hover:bg-white/5 hover:pl-2"
                 onClick={() => handleToggleMenu(false)}>
                 {icon}
-                <p className="dark:text-white">{label}</p>
+                <p>{label}</p>
               </Link>
             ))}
           </div>
@@ -124,10 +121,10 @@ export default function IndexLayout() {
           <div className="flex items-center justify-center gap-2 mt-4">
             <a
               href="https://github.com/kwameopareasiedu/firedeck"
-              className="aspect-square border border-white p-1.5 rounded-md"
+              className="aspect-square border dark:border-white p-1.5 rounded-md"
               target="_blank"
               rel="noreferrer noopener">
-              <FaGithub className="dark:text-white" />
+              <FaGithub />
             </a>
           </div>
         </div>

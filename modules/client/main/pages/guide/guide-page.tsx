@@ -9,6 +9,9 @@ import FirebaseCreateProjectImg from "@/client/main/assets/firebase-create-proje
 import FiredeckProjectDeployedImg from "@/client/main/assets/firedeck-project-deployed.png";
 import { Title } from "@/shared/components/title.tsx";
 import { CodeBlock } from "@/shared/components/code-block.tsx";
+import { Tooltip } from "polymorphui/tooltip";
+import { FaLinux, FaWindows } from "react-icons/fa6";
+import { SiMacos } from "react-icons/si";
 
 const FIREDECK_DEPLOY_CONFIG = `import { defineConfig } from "firedeck";
 
@@ -32,9 +35,23 @@ export default function GuidePage() {
     <div className="space-y-4">
       <Title>Getting Started</Title>
 
-      <HeaderAnchor as="h1" href="#getting-started">
-        Getting Started
-      </HeaderAnchor>
+      <div className="flex items-center gap-1 md:gap-2">
+        <HeaderAnchor as="h1" className="flex-1" href="#getting-started">
+          <span>Getting Started</span>
+        </HeaderAnchor>
+
+        <Tooltip description="Linux">
+          <FaLinux />
+        </Tooltip>
+
+        <Tooltip description="Windows">
+          <FaWindows />
+        </Tooltip>
+
+        <Tooltip description="Mac OS">
+          <SiMacos className="text-4xl" />
+        </Tooltip>
+      </div>
 
       <HeaderAnchor as="h2" href="#installation">
         Installation

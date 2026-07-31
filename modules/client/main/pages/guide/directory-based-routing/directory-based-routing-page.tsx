@@ -126,10 +126,20 @@ export default function DirectoryBasedRouting() {
               cells={[
                 {
                   id: "pattern",
-                  render: () => <code className="text-white inline-code">{pattern}</code>,
+                  render: () => (
+                    <code className="text-black dark:text-white lowercase inline-code">
+                      {pattern}
+                    </code>
+                  ),
                 },
-                { id: "description", render: () => <p className="text-white">{description}</p> },
-                { id: "required", render: () => <p className="text-white">{required}</p> },
+                {
+                  id: "description",
+                  render: () => <p className="text-black dark:text-white">{description}</p>,
+                },
+                {
+                  id: "required",
+                  render: () => <p className="text-black dark:text-white">{required}</p>,
+                },
               ]}
             />
           ))}
