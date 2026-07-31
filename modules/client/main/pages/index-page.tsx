@@ -82,7 +82,7 @@ export default function IndexPage() {
     <div className="h-full py-8 overflow-auto space-y-8">
       <div className="container grid grid-cols-1 gap-12 lg:grid-cols-9">
         <div className="flex flex-col gap-4 col-span-1 lg:col-span-4">
-          <div className="flex items-center justify-center md:justify-start gap-1.5">
+          <div className="flex items-center justify-center lg:justify-start gap-1.5">
             <p className="font-bold tracking-wider text-slate-400 lg:text-left">Firedeck</p>
 
             <Tooltip description="Linux">

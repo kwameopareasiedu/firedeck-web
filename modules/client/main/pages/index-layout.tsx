@@ -81,7 +81,13 @@ export default function IndexLayout() {
       </div>
 
       <div className="py-2 flex items-center justify-center gap-1">
-        <p className="text-center">Docs built with</p>
+        <a
+          href="https://github.com/kwameopareasiedu/firedeck-web"
+          className="underline underline-offset-4"
+          target="_blank"
+          rel="noreferrer">
+          Docs built with
+        </a>
         <AppLogo className="w-24 mt-1 data-[type=mobile]:hidden data-[type=desktop]:block" />
       </div>
 
