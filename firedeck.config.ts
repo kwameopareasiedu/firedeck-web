@@ -7,7 +7,7 @@ export default defineConfig({
   },
   firebase: {
     projects: {
-      default: ["firedeck-web", "01"],
+      default: ["oparedotdev", "firedeck-docs"],
     },
   },
 });
