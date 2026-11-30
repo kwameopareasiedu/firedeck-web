@@ -23,18 +23,6 @@ export default defineConfig({
 });
 `;
 
-const FIREDECK_DEPLOY_CONFIG_UNIQUE_SUFFIX = `...
-
-export default defineConfig({
-  ...
-  firebase: {
-    projects: {
-      default: ["myawesomeproject-5aaca", ""],
-    },
-  },
-});
-`;
-
 export default function DeploymentPage() {
   return (
     <div className="space-y-4">
@@ -145,10 +133,16 @@ export default function DeploymentPage() {
 
           <ul className="mt-2">
             <li>
-              Firedeck generates a unique name for the app configuration and hosting site by
-              combining the firebase project id with your client module name.{" "}
+              In you Firedeck configuration file, you can specify a custom hosting site name for
+              your client or let Firedeck generate one automatically.
+            </li>
+
+            <li>
+              If a custom hosting site name is not provided, Firedeck generates a unique name for
+              the app configuration and hosting site by combining the firebase project id with your
+              client module name.{" "}
               <code className="inline-code">
-                {"<"}firebase-project-id{">"}-{"<"}client-module-name{">"}-{"<"}unique-suffix{">"}
+                {"<"}firebase-project-id{">"}-{"<"}client-module-name{">"}
               </code>
               .
             </li>
@@ -158,16 +152,9 @@ export default function DeploymentPage() {
                 When we added our firebase project id to the root{" "}
                 <code className="inline-code">firedeck.config.ts</code> file
               </Link>
-              , notice we used an array of two elements. The second element is a{" "}
-              <strong>unique-suffix</strong> string. What is it&apos;s function? I&apos;m glad you
-              asked.
-            </li>
-
-            <li>
-              There might be some instances where the auto-generated app configuration or hosting
-              site might already exist on Firebase. In these rare cases, you can set your{" "}
-              <strong>unique-suffix</strong> string to a random string, which is appended to the the
-              auto-generated name.
+              , notice we used an array of two elements. The second element is the{" "}
+              <strong>custom hosting site name</strong> string. You can leave it blank for an
+              auto-generated name based on the rule above.
             </li>
           </ul>
         </li>

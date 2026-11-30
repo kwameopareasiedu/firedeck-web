@@ -7,7 +7,7 @@ export default defineConfig({
   },
   firebase: {
     projects: {
-      default: ["firedeck-web", "00"],
+      default: ["firedeck-web", "01"],
     },
   },
 });

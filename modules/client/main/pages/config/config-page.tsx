@@ -231,7 +231,7 @@ export default function ConfigPage() {
 
       <p>
         A map of Firebase project alias to a 2-element array of the{" "}
-        <strong>Firebase project id</strong> and a <strong>unique suffix string</strong>.
+        <strong>Firebase project id</strong> and a <strong>custom hosting target name</strong>.
       </p>
 
       <HeaderAnchor as="h3" className="inline-code" href="#firebase-firestore">
